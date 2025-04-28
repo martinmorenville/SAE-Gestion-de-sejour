@@ -1,4 +1,4 @@
-doc/
-bin/
+POO/doc/
+POO/bin/
 .vscode/ltex.*.txt
 POO/**/*.class
