@@ -1,9 +1,7 @@
 package SAE202;
 
 import java.time.LocalDate;
-import java.time.Period;
 import java.util.Map;
-import java.util.HashMap;
 
 public class Adolescent {
     private String nom;
@@ -27,6 +25,10 @@ public class Adolescent {
     }
     public Map<Critere, String> getCritere() {
         return this.critere;
+    }
+
+    public boolean estCompatibleAvec(Adolescent a) {
+        return this.calculAffinite(a)<=5;
     }
 
     public int calculAffinite(Adolescent a) {
@@ -53,5 +55,6 @@ public class Adolescent {
         if(this.critere.get("GENDER").equals(a.critere.get("PAIR_GENDER"))) {
             scoreAffinite += 2;
         }
+        return scoreAffinite;
     }
 }

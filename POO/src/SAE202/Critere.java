@@ -1,9 +1,5 @@
 package SAE202;
 
-import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
-
 public enum Critere {
     BIRTH_DATE('d'),
     GUEST_ANIMAL_ALLERGY('b'),
