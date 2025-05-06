@@ -26,10 +26,7 @@ public enum Critere {
         this.type = type;
     }
 
-    /**
-     * Renvoie le type associé au critère.
-     * @return le type du critère
-     */
+    //Renvoie le type associé au critère.
     private char getType() {
         return this.type;
     }

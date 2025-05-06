@@ -35,10 +35,7 @@ public class Adolescent {
         this.critere = critere;
     }
 
-    /**
-     * Calcule l'âge en mois.
-     * @return âge en mois
-     */
+    //Calcule l'âge en mois.
     public long getAge() {
         return this.dateNaissance.until(LocalDate.now()).toTotalMonths();
     }
