@@ -1,7 +1,10 @@
 package SAE202;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Map;
+
+import java.util.HashMap;
 
     /**
      * Représente un adolescent avec ses informations personnelles et critères de compatibilité.
@@ -79,7 +82,11 @@ public class Adolescent {
             }
         }
         if(!this.critere.get("HOBBIES").equals(a.critere.get("HOBBIES"))) {
-            scoreAffinite += 2;
+            if(this.pays.equals("France")) {
+                scoreAffinite += 100;
+            } else {
+                scoreAffinite += 2;
+            }
         }
         if(!this.critere.get("PAIR_GENDER").equals(a.critere.get("GENDER"))) {
             scoreAffinite += 2;
@@ -88,5 +95,52 @@ public class Adolescent {
             scoreAffinite += 2;
         }
         return scoreAffinite;
+    }
+
+    public static void controleCritere(Map<Critere, String> critereMap) throws CritereInvalideException {
+        if(critereMap == null) {
+            throw new CritereInvalideException("Critere invalide : critere null");
+        } else {
+            if (!critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("végétarien") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans gluten") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans lactose") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("végan") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans noix") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("")) {
+                throw new CritereInvalideException("Critere Invalide : critere GUEST_FOOD_CONSTRAINT invalide");
+            }
+            if (!critereMap.get(Critere.GENDER).equals("femme") &&
+                !critereMap.get(Critere.GENDER).equals("homme") &&
+                !critereMap.get(Critere.GENDER).equals("autre")) {
+                throw new CritereInvalideException("Critere invalide : critere GENDER invalide");
+            }
+            if (!critereMap.get(Critere.GUEST_ANIMAL_ALLERGY).equals("oui") &&
+                !critereMap.get(Critere.GUEST_ANIMAL_ALLERGY).equals("non")) {
+                throw new CritereInvalideException("Critere invalide : critere GUEST_ANIMAL_ALLERGY invalide");
+            }
+            if (!critereMap.get(Critere.HOST_HAS_ANIMAL).equals("oui") &&
+                !critereMap.get(Critere.HOST_HAS_ANIMAL).equals("non")) {
+                throw new CritereInvalideException("Critere invalide : critere HOST_HAS_ANIMAL invalide");
+            }
+            if (!critereMap.get(Critere.HOST_FOOD).equals("végétarien") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("sans gluten") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("sans lactose") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("végan") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("sans noix") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("")) {
+                throw new CritereInvalideException("Critere Invalide : critere HOST_FOOD invalide");
+            }
+            if (!critereMap.get(Critere.PAIR_GENDER).equals("femme") &&
+                !critereMap.get(Critere.PAIR_GENDER).equals("homme") &&
+                !critereMap.get(Critere.PAIR_GENDER).equals("other") &&
+                !critereMap.get(Critere.PAIR_GENDER).equals("")) {
+                throw new CritereInvalideException("Critere invalide : critere PAIR_GENDER invalide");
+            }
+            if (!critereMap.get(Critere.HISTORY).equals("same") &&
+                !critereMap.get(Critere.HISTORY).equals("other") &&
+                !critereMap.get(Critere.HISTORY).equals("")) {
+                throw new CritereInvalideException("Critere invalide : critere HISTORY invalide");
+            }
+        }
     }
 }
