@@ -30,12 +30,18 @@ public class Adolescent {
      * @param critere Map contenant les critères personnels
      */
     public Adolescent(String nom, String prenom, LocalDate dateNaissance, String genre, String pays, Map<Critere, String> critere) {
-        this.nom = nom;
-        this.prenom = prenom;
-        this.dateNaissance = dateNaissance;
-        this.genre = genre;
-        this.pays = pays;
-        this.critere = critere;
+        try {
+            controleCritere(critere);
+            this.nom = nom;
+            this.prenom = prenom;
+            this.dateNaissance = dateNaissance;
+            this.genre = genre;
+            this.pays = pays;
+            this.critere = critere;
+        } catch(CritereInvalideException e) {
+            System.err.println("Critere invalide");
+            e.printStackTrace();
+        }
     }
 
     //Calcule l'âge en mois.
