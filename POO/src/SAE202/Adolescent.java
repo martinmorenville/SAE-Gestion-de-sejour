@@ -1,6 +1,12 @@
 package SAE202;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.ArrayList;
@@ -12,7 +18,7 @@ import java.util.HashMap;
      * @version 1.0
      * @since 2025
      */
-public class Adolescent {
+public class Adolescent implements Serializable {
     private String nom;
     private String prenom;
     private LocalDate dateNaissance;
@@ -44,9 +50,28 @@ public class Adolescent {
         }
     }
 
+    //renvoie le Prenom.
+    public String getPrenom() {
+        return this.prenom;
+    }
+
+    //renvoie le Nom.
+    public String getNom() {
+        return this.prenom;
+    }
+
+    //renvoie le Pays.
+    public String getPays() {
+        return this.pays;
+    }
+
     //Calcule l'âge en mois.
     public long getAge() {
         return this.dateNaissance.until(LocalDate.now()).toTotalMonths();
+    }
+
+    public LocalDate getDateNaissance() {
+        return this.dateNaissance;
     }
 
     /**
@@ -182,5 +207,18 @@ public class Adolescent {
                 throw new CritereInvalideException("Critere invalide : critere HISTORY invalide");
             }
         }
+    }
+
+    public void serialisation() {
+        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/"+this.prenom+" "+this.nom+".java")))) {
+            oos.writeObject(this);
+        } catch(Exception e) {e.printStackTrace();}
+    }
+    public static Adolescent deserialisation(String prenom, String nom) {
+        try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("../res/Object/"+prenom+" "+nom+".java")))) {
+            Adolescent tmp = (Adolescent)ois.readObject();
+            return tmp;
+        } catch(Exception e) {e.printStackTrace();}
+        return null;
     }
 }

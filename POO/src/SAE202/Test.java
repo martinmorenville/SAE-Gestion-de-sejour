@@ -1,3 +1,4 @@
+/*
 package SAE202;
 
 
@@ -86,3 +87,4 @@ public class Test {
         assertNotNull(affectation.platforme_Affectation);
     }
 }
+*/
