@@ -23,7 +23,7 @@ public class PlateformeSejour {
      * Constructeur de plateformeSejour.
      */
     public PlateformeSejour() {
-        this.adolescent = new ArrayList<Adolescent>;
+        this.adolescents = new ArrayList<Adolescent>();
    }
 
     /**

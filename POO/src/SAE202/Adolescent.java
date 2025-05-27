@@ -3,7 +3,7 @@ package SAE202;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Map;
-
+import java.util.ArrayList;
 import java.util.HashMap;
 
     /**
@@ -77,29 +77,63 @@ public class Adolescent {
         if(this.getAge()-a.getAge() > 18 || this.getAge()-a.getAge() < -18) {
             scoreAffinite++;
         }
+        
         if(this.critere.get("GUEST_ANIMAL_ALLERGY").equals("true")) {
             if(a.critere.get("HOST_HAS_ANIMAL").equals("true")) {
                 scoreAffinite += 100;
             }
         }
+
         if(this.critere.get("Guest_FOOD")!=null && a.critere.get("HOST_FOOD")!=null) {
             if(!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
                 scoreAffinite += 100;
             }
         }
-        if(!this.critere.get("HOBBIES").equals(a.critere.get("HOBBIES"))) {
+
+        ArrayList<String> tabHobbies1 = new ArrayList<String>();
+        int debut = 0;
+        for(int i=0; i<this.critere.get("HOBBIES").length(); i++) {
+            if(this.critere.get("HOBBIES").charAt(i) == ',') {
+                tabHobbies1.add(this.critere.get("HOBBIES").substring(debut, i));
+                debut = i;
+            }
+        }
+        tabHobbies1.add(this.critere.get("HOBBIES").substring(debut, this.critere.get("HOBBIES").length()));
+        ArrayList<String> tabHobbies2 = new ArrayList<String>();
+        debut = 0;
+        for(int i=0; i<a.critere.get("HOBBIES").length(); i++) {
+            if(a.critere.get("HOBBIES").charAt(i) == ',') {
+                tabHobbies2.add(a.critere.get("HOBBIES").substring(debut, i));
+                debut = i;
+            }
+        }
+        tabHobbies1.add(a.critere.get("HOBBIES").substring(debut, a.critere.get("HOBBIES").length()));
+        int nbHobbiesCommun = 0;
+        for(int i=0; i<tabHobbies1.size(); i++) {
+            for(int j=0; i<tabHobbies2.size(); j++) {
+                if(tabHobbies1.get(i).equals(tabHobbies2.get(j))) {
+                    nbHobbiesCommun++;
+                }
+            }
+        }
+        if(nbHobbiesCommun==0) {
             if(this.pays.equals("France")) {
                 scoreAffinite += 100;
             } else {
                 scoreAffinite += 2;
             }
+        } else if (nbHobbiesCommun==1) {
+            scoreAffinite++;
         }
+
         if(!this.critere.get("PAIR_GENDER").equals(a.critere.get("GENDER"))) {
             scoreAffinite += 2;
         }
+
         if(this.critere.get("GENDER").equals(a.critere.get("PAIR_GENDER"))) {
             scoreAffinite += 2;
         }
+
         return scoreAffinite;
     }
 
@@ -107,10 +141,10 @@ public class Adolescent {
         if(critereMap == null) {
             throw new CritereInvalideException("Critere invalide : critere null");
         } else {
-            if (!critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("végétarien") &&
+            if (!critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegetarien") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans gluten") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans lactose") &&
-                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("végan") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegan") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans noix") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("")) {
                 throw new CritereInvalideException("Critere Invalide : critere GUEST_FOOD_CONSTRAINT invalide");
@@ -128,10 +162,10 @@ public class Adolescent {
                 !critereMap.get(Critere.HOST_HAS_ANIMAL).equals("non")) {
                 throw new CritereInvalideException("Critere invalide : critere HOST_HAS_ANIMAL invalide");
             }
-            if (!critereMap.get(Critere.HOST_FOOD).equals("végétarien") &&
+            if (!critereMap.get(Critere.HOST_FOOD).equals("vegetarien") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("sans gluten") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("sans lactose") &&
-                !critereMap.get(Critere.HOST_FOOD).equals("végan") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("vegan") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("sans noix") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("")) {
                 throw new CritereInvalideException("Critere Invalide : critere HOST_FOOD invalide");
