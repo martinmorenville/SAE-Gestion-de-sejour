@@ -1,4 +1,7 @@
 package SAE202;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
  
@@ -17,5 +20,11 @@ public class Affectation implements Serializable {
     
     public Affectation() {
         this.plateforme_Affectation = new ArrayList<Adolescent>();
+    }
+
+    public void serialisation() {
+        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/Affectation.java")))) {
+            oos.writeObject(this);
+        } catch(Exception e) {e.printStackTrace();}
     }
 }

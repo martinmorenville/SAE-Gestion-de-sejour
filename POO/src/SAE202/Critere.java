@@ -1,5 +1,9 @@
 package SAE202;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+
 /**
  * Énumération des différents critères utilisés pour évaluer l'affinité entre adolescents.
  * @version 1.0
@@ -29,5 +33,11 @@ public enum Critere {
     //Renvoie le type associé au critère.
     private char getType() {
         return this.type;
+    }
+
+    public void serialisation() {
+        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/Critere.java")))) {
+            oos.writeObject(this);
+        } catch(Exception e) {e.printStackTrace();}
     }
 }
