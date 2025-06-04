@@ -99,22 +99,23 @@ public class Adolescent implements Serializable {
      */
     public int calculAffinite(Adolescent a) {
         int scoreAffinite=0;
+        // Vérification de la différence d'âge
         if(this.getAge()-a.getAge() > 18 || this.getAge()-a.getAge() < -18) {
             scoreAffinite++;
         }
-        
+        // Gestion des allergies aux animaux
         if(this.critere.get("GUEST_ANIMAL_ALLERGY").equals("true")) {
             if(a.critere.get("HOST_HAS_ANIMAL").equals("true")) {
                 scoreAffinite += 100;
             }
         }
-
+        // Comparaison des préférences alimentaires
         if(this.critere.get("Guest_FOOD")!=null && a.critere.get("HOST_FOOD")!=null) {
             if(!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
                 scoreAffinite += 100;
             }
         }
-
+        // Gestion des hobbies
         ArrayList<String> tabHobbies1 = new ArrayList<String>();
         int debut = 0;
         for(int i=0; i<this.critere.get("HOBBIES").length(); i++) {
@@ -141,6 +142,7 @@ public class Adolescent implements Serializable {
                 }
             }
         }
+        // Gestion du score basé sur les hobbies en commun
         if(nbHobbiesCommun==0) {
             if(this.pays.equals("France")) {
                 scoreAffinite += 100;
@@ -150,7 +152,7 @@ public class Adolescent implements Serializable {
         } else if (nbHobbiesCommun==1) {
             scoreAffinite++;
         }
-
+        // Comparaison des genres
         if(!this.critere.get("PAIR_GENDER").equals(a.critere.get("GENDER"))) {
             scoreAffinite += 2;
         }
@@ -161,6 +163,14 @@ public class Adolescent implements Serializable {
 
         return scoreAffinite;
     }
+
+    /**
+     * Vérifie la validité des critères fournis dans une carte de critères.
+     * Les valeurs doivent correspondre à des choix pré-définis pour être valides.
+     *
+     * @param critereMap Une carte contenant les critères à valider.
+     * @throws CritereInvalideException Si l'un des critères est invalide.
+     */
 
     public static void controleCritere(Map<Critere, String> critereMap) throws CritereInvalideException {
         if(critereMap == null) {
@@ -208,12 +218,23 @@ public class Adolescent implements Serializable {
             }
         }
     }
-
+    /**
+     * Sérialise l'objet courant dans un fichier.
+     * Le fichier est nommé d'après le prénom et le nom de l'adolescent.
+     */
     public void serialisation() {
         try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/"+this.prenom+" "+this.nom+".java")))) {
             oos.writeObject(this);
         } catch(Exception e) {e.printStackTrace();}
     }
+
+    /**
+     * Désérialise un objet Adolescent depuis un fichier.
+     *
+     * @param prenom Le prénom de l'adolescent.
+     * @param nom Le nom de l'adolescent.
+     * @return L'objet Adolescent désérialisé, ou null en cas d'erreur.
+     */
     public static Adolescent deserialisation(String prenom, String nom) {
         try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("../res/Object/"+prenom+" "+nom+".java")))) {
             Adolescent tmp = (Adolescent)ois.readObject();
