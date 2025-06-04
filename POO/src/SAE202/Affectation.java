@@ -18,6 +18,10 @@ public class Affectation implements Serializable {
     //tableaux d'ado pour les affectation
     public ArrayList<Adolescent> plateforme_Affectation;
     
+    /**
+     * Constructeur par défaut de la classe Affectation.
+     * Initialise la liste des adolescents affectés.
+     */
     public Affectation() {
         this.plateforme_Affectation = new ArrayList<Adolescent>();
     }
