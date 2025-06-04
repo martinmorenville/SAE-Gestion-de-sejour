@@ -26,6 +26,11 @@ public class Affectation implements Serializable {
         this.plateforme_Affectation = new ArrayList<Adolescent>();
     }
 
+    /**
+     * Sérialise l'objet courant (instance de Affectation) dans un fichier.
+     * Le fichier de sortie est situé dans le répertoire "../res/Object/" et est nommé "Affectation.java".
+     */
+
     public void serialisation() {
         try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/Affectation.java")))) {
             oos.writeObject(this);
