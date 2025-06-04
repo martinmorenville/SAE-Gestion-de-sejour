@@ -35,6 +35,10 @@ public enum Critere {
         return this.type;
     }
 
+/**
+ * Sérialise l'objet courant (instance de Critere) dans un fichier.
+ * Le fichier de sortie est situé dans le répertoire "../src/SAE202" et est nommé "Critere.java".
+ */
     public void serialisation() {
         try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/Critere.java")))) {
             oos.writeObject(this);

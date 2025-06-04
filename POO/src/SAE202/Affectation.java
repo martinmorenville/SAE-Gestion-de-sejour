@@ -28,8 +28,9 @@ public class Affectation implements Serializable {
 
     /**
      * Sérialise l'objet courant (instance de Affectation) dans un fichier.
-     * Le fichier de sortie est situé dans le répertoire "../res/Object/" et est nommé "Affectation.java".
+     * Le fichier de sortie est situé dans le répertoire "../src/SAE202" et est nommé "Affectation.java".
      */
+
 
     public void serialisation() {
         try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/Affectation.java")))) {
