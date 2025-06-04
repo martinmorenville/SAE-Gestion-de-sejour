@@ -126,10 +126,15 @@ public class PlateformeSejour {
         return true;
     }
 
+        /**
+     * Compte le nombre d'adolescents dans un fichier CSV.
+     *
+     * @return Le nombre d'adolescents trouvés dans le fichier.
+     */
     public int calculNombreAdo() {
         int compteur = 0;
         try(BufferedReader br = new BufferedReader(new FileReader(new File(chemin)))) {
-            br.readLine();
+            br.readLine(); // Ignore la première ligne (en-tête)
             while(br.ready()) {
                 compteur++;
                 br.readLine();
@@ -141,11 +146,16 @@ public class PlateformeSejour {
         return compteur;
     }
 
+        /**
+     * Importe les données des adolescents depuis un fichier CSV.
+     *
+     * @return Un tableau 2D contenant les données des adolescents ou {@code null} en cas d'erreur.
+     */
     public static String[][] importer() {
         try(BufferedReader br = new BufferedReader(new FileReader(new File(chemin)))) {
             String[][] tab = new String[PlateformeSejour.nbAdo][12];
             String line;
-            br.readLine(); 
+            br.readLine();  // Ignore la première ligne (en-tête).
             int k = 0;
             while(br.ready()) { 
                 line = br.readLine();
@@ -173,6 +183,10 @@ public class PlateformeSejour {
         return null;
     }
 
+        /**
+     * Exporte les données des adolescents dans un fichier CSV.
+     * Le fichier est situé dans le répertoire "../res/" et est nommé "donnees.csv".
+     */
     public void exporter() {
         File f = new File("../res/donnees.csv");
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(f))) {
@@ -192,6 +206,10 @@ public class PlateformeSejour {
         }
     }
 
+        /**
+     * Sérialise l'objet courant (instance de PlateformeSejour) dans un fichier.
+     * Le fichier de sortie est situé dans le répertoire "../res/Object/" et est nommé "PlateformeSejour.java".
+     */
     public void serialisation() {
         try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/PlateformeSejour.java")))) {
             oos.writeObject(this);
@@ -205,6 +223,11 @@ public class PlateformeSejour {
         return null;
     }
 
+
+    /**
+     * Ajoute une ligne vide (null) à la matrice des adolescents.
+     * Étend la taille de la matrice pour accueillir la nouvelle ligne.
+     */
     public void addNullLine() {
         String[][] tmp = new String[this.adolescents.length+1][this.adolescents[0].length];
         for(int i=0; i<this.adolescents.length; i++) {
