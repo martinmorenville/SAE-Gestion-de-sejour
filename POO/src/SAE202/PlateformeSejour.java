@@ -12,6 +12,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -25,7 +26,7 @@ public class PlateformeSejour {
 
     static int nbAdo = 0;
     static char separator = '/';
-    static String chemin = "../res/donnees.csv";
+    static String chemin = "POO/res/donnees.csv";
 
     /**
      * Constructeur de plateformeSejour.
@@ -157,23 +158,36 @@ public class PlateformeSejour {
             String line;
             br.readLine();  // Ignore la première ligne (en-tête).
             int k = 0;
+            Map critereMap;
+            Critere[] critereValues = Critere.values();
             while(br.ready()) { 
                 line = br.readLine();
-                System.out.println(line);
                 int j = 0;
                 tab[k][j] = "";
+                critereMap = new HashMap<Critere, String>();
                 for(int i=0; i<line.length(); i++) {
                     if(line.charAt(i) != PlateformeSejour.separator) {
                         tab[k][j] = "" + tab[k][j] + line.charAt(i);
                     } else {
+                        if(j>=3) {
+                            System.out.println("Critere : " + critereValues[j-3] + " / String : " + tab[k][j]);
+                            critereMap.put(critereValues[j-3], tab[k][j]);
+                        }
                         j++;
                         tab[k][j] = "";
                     }
                 }
+                critereMap.put(critereValues[j-3], tab[k][j]);
+                try {
+                    Adolescent.controleCritere(critereMap);
+                } catch(CritereInvalideException e) {
+                    System.out.println("CritereInvalideException " + e);
+                    tab[k] = new String[12];
+                    k--;
+                    PlateformeSejour.nbAdo--;
+                    tab = PlateformeSejour.retirerLigne(tab);
+                }
                 k++;
-            }
-            for(String s : tab[0]) {
-                System.out.println(s);
             }
             return tab;
         } catch(IOException e) {
@@ -183,12 +197,13 @@ public class PlateformeSejour {
         return null;
     }
 
+
         /**
      * Exporte les données des adolescents dans un fichier CSV.
-     * Le fichier est situé dans le répertoire "../res/" et est nommé "donnees.csv".
+     * Le fichier est situé dans le répertoire "POO/res/" et est nommé "donnees.csv".
      */
     public void exporter() {
-        File f = new File("../res/donnees.csv");
+        File f = new File("POO/res/donneesExporter.csv");
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(f))) {
             bw.write("FORENAME/NAME/COUNTRY/BIRTH_DATE/GUEST_ANIMAL_ALLERGY/HOST_HAS_ANIMAL/GUEST_FOOD_CONSTRAINT/HOST_FOOD/HOBBIES/GENDER/PAIR_GENDER/HISTORY\n");
             String chaine;
@@ -234,5 +249,21 @@ public class PlateformeSejour {
             tmp[i] = this.adolescents[i];
         }
         this.adolescents = tmp;
+    }
+
+
+    /**
+     * 
+     * @param tab
+     * @return newTab un tableau équivalent à tab mais avec 1 ligne en moins.
+     */
+    private static String[][] retirerLigne(String[][] tab) {
+        String[][] newTab = new String[nbAdo][12];
+        int i=0;
+        while(tab[i][0] != null) {
+            newTab[i] = tab[i];
+            i++;
+        }
+        return newTab;
     }
 }

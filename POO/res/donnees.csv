@@ -1,10 +1,11 @@
 FORENAME/NAME/COUNTRY/BIRTH_DATE/GUEST_ANIMAL_ALLERGY/HOST_HAS_ANIMAL/GUEST_FOOD_CONSTRAINT/HOST_FOOD/HOBBIES/GENDER/PAIR_GENDER/HISTORY
-Alice/Durand/FRANCE/2007-04-15/oui/non/vegetarien/vegetarien/lecture,musique/femme/homme/changer
-Leo/Martin/FRANCE/2007-08-12/non/oui//sans noix/football,jeux video/homme/femme/meme
-Sophie/Bernard/FRANCE/2008-01-09/non/non/sans noix/sans noix,vegetarien/cuisine,lecture/femme/homme/changer
-Lucas/Petit/FRANCE/2007-12-22/non/non//vegetarien/sport,technologie/homme/femme/meme
-Emma/Robert/FRANCE/2007-06-30/oui/non/sans noix/sans noix/cinema,lecture/femme/femme/changer
-Malo/Roux/ITALIE/2008-02-01/non/non/vegetarien/sans noix,vegetarien/sport,lecture/homme/femme/changer
-Chiara/Bianchi/ITALIE/2007-11-20/oui/non/sans noix/sans noix/musique,peinture/femme/homme/changer
-Giulia/Verdi/ITALIE/2008-03-25/non/oui//vegetarien/danse,lecture/femme/femme/meme
-Marco/Conti/ITALIE/2007-09-10/non/non//sans noix,sans gluten/jeux video,culture/homme/femme/meme
+Alice/Durand/FRANCE/2007-04-15/oui/non/vegetarien/vegetarien/lecture,musique/femme/homme/other
+Leo/Martin/FRANCE/2007-08-12/non/oui//sans noix/football,jeux video/homme/femme/same
+Sophie/Bernard/FRANCE/2008-01-09/non/non/sans noix/vegetarien/cuisine,lecture/femme/homme/other
+Lucas/Petit/FRANCE/2007-12-22/non/non//vegetarien/sport,technologie/homme/femme/same
+Emma/Robert/FRANCE/2007-06-30/oui/non/sans noix/sans noix/cinema,lecture/femme/femme/other
+Malo/Roux/ITALIE/2008-02-01/non/non/vegetarien/sans noix/sport,lecture/homme/femme/other
+Chiara/Bianchi/ITALIE/2007-11-20/oui/non/sans noix/sans noix/musique,peinture/femme/homme/other
+Giulia/Verdi/ITALIE/2008-03-25/non/oui//vegetarien/danse,lecture/femme/femme/same
+Marco/Conti/ITALIE/2007-09-10/non/non//sans noix/jeux video,culture/homme/femme/same
+Test/Test/ITALIE/2007-09-10/non/rien//sans gluten/jeux video,culture/homme/femme/same

@@ -3,14 +3,12 @@ package SAE202;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.ArrayList;
-import java.util.HashMap;
 
     /**
      * Représente un adolescent avec ses informations personnelles et critères de compatibilité.
@@ -36,17 +34,20 @@ public class Adolescent implements Serializable {
      * @param critere Map contenant les critères personnels
      */
     public Adolescent(String nom, String prenom, LocalDate dateNaissance, String genre, String pays, Map<Critere, String> critere) {
+        boolean critereValide = true;
         try {
             controleCritere(critere);
+        } catch(CritereInvalideException e) {
+            System.out.println("CritereInvalideException " + e);
+            critereValide = false;
+        }
+        if(critereValide == true) {
             this.nom = nom;
             this.prenom = prenom;
             this.dateNaissance = dateNaissance;
             this.genre = genre;
             this.pays = pays;
             this.critere = critere;
-        } catch(CritereInvalideException e) {
-            System.err.println("Critere invalide");
-            e.printStackTrace();
         }
     }
 
@@ -74,6 +75,10 @@ public class Adolescent implements Serializable {
         return this.dateNaissance;
     }
 
+    public String getGenre() {
+        return this.genre;
+    }
+
     /**
      * Retourne les critères de l’adolescent.
      * @return Map des critères
@@ -89,30 +94,32 @@ public class Adolescent implements Serializable {
      * @see #calculAffinite(Adolescent)
      */
     public boolean estCompatibleAvec(Adolescent a) {
-        return this.calculAffinite(a)<=5;
+        int[] importanceCritere = new int[]{10, 100, 100, 10, 20, 20};
+        return this.calculAffinite(a, importanceCritere)>0;
     }
 
     /**
      * Calcule un score d’affinité avec un autre adolescent selon les critères.
      * @param a l'autre adolescent
-     * @return score d'affinité, un int qui permet de savoir si il sont compatible 
+     * @param importanceCritere le tableau définissant le niveau d'importance du critère
+     * @return score d'affinité, un int qui permet de savoir si il sont compatible
      */
-    public int calculAffinite(Adolescent a) {
-        int scoreAffinite=0;
+    public int calculAffinite(Adolescent a, int[] importanceCritere) {
+        int scoreAffinite=100;
         // Vérification de la différence d'âge
         if(this.getAge()-a.getAge() > 18 || this.getAge()-a.getAge() < -18) {
-            scoreAffinite++;
+            scoreAffinite -= importanceCritere[0];
         }
         // Gestion des allergies aux animaux
         if(this.critere.get("GUEST_ANIMAL_ALLERGY").equals("true")) {
             if(a.critere.get("HOST_HAS_ANIMAL").equals("true")) {
-                scoreAffinite += 100;
+                scoreAffinite -= importanceCritere[1];
             }
         }
         // Comparaison des préférences alimentaires
         if(this.critere.get("Guest_FOOD")!=null && a.critere.get("HOST_FOOD")!=null) {
             if(!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
-                scoreAffinite += 100;
+                scoreAffinite -= importanceCritere[2];
             }
         }
         // Gestion des hobbies
@@ -145,20 +152,20 @@ public class Adolescent implements Serializable {
         // Gestion du score basé sur les hobbies en commun
         if(nbHobbiesCommun==0) {
             if(this.pays.equals("France")) {
-                scoreAffinite += 100;
+                scoreAffinite -= 100;
             } else {
-                scoreAffinite += 2;
+                scoreAffinite -= importanceCritere[3]*2;
             }
         } else if (nbHobbiesCommun==1) {
-            scoreAffinite++;
+            scoreAffinite -= importanceCritere[3];
         }
         // Comparaison des genres
         if(!this.critere.get("PAIR_GENDER").equals(a.critere.get("GENDER"))) {
-            scoreAffinite += 2;
+            scoreAffinite -= importanceCritere[4];
         }
 
         if(this.critere.get("GENDER").equals(a.critere.get("PAIR_GENDER"))) {
-            scoreAffinite += 2;
+            scoreAffinite -= importanceCritere[5];
         }
 
         return scoreAffinite;

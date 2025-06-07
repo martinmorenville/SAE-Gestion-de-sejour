@@ -1,7 +1,5 @@
 package SAE202;
 
-import java.util.Map;
-
 /**
  * Exception personnalisée pour signaler des critères invalides dans une application.
  * Cette exception est levée lorsque des critères fournis ne respectent pas les contraintes ou valeurs attendues.
