@@ -197,16 +197,10 @@ public class PlateformeSejour {
         return null;
     }
 
-<<<<<<< HEAD
 
         /**
      * Exporte les données des adolescents dans un fichier CSV.
      * Le fichier est situé dans le répertoire "POO/res/" et est nommé "donnees.csv".
-=======
-        /**
-     * Exporte les données des adolescents dans un fichier CSV.
-     * Le fichier est situé dans le répertoire "../res/" et est nommé "donnees.csv".
->>>>>>> 878c3827b183603325871718b51def312f8f543e
      */
     public void exporter() {
         File f = new File("POO/res/donneesExporter.csv");
