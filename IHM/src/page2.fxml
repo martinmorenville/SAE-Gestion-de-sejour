@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #F5F5F5;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MatchingController">
+
+    
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #2C3E50; -fx-padding: 15;" BorderPane.alignment="CENTER">
+            <children>
+                <Label style="-fx-font-size: 14px;" text="Fonctionnalité :" textFill="white" />
+                <Button fx:id="accueilButton" onAction="#onAccueilClicked" style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Accueil" />
+                <Button fx:id="preferencesButton" onAction="#onPreferencesClicked" style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Préférences" />
+            </children>
+        </HBox>
+    </top>
+
+    
+    <center>
+        <GridPane alignment="CENTER" hgap="30.0" vgap="10.0">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30" />
+                <ColumnConstraints percentWidth="40" />
+                <ColumnConstraints percentWidth="30" />
+            </columnConstraints>
+
+            
+            <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="0">
+                <children>
+                    <ImageView fitHeight="60.0" fitWidth="60.0" />
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
+                    <Label text="Gender:" />
+                    <Label text="Country:" />
+                    <Label text="Hobbies:" />
+                    <Label text="Birth date:" />
+                    <Label text="Pair gender:" />
+                    <Label text="Guest animal:" />
+                    <Label text="Host has animal:" />
+                    <Label text="Guest food constraint:" />
+                    <Label text="Host food:" />
+                    <Label text="History:" />
+                </children>
+            </VBox>
+
+            
+            <VBox spacing="15.0" GridPane.columnIndex="1">
+                <children>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="BIRTH_DATE" />
+                        <Slider fx:id="birthDateSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="GUEST_ANIMAL_ALLERGY" />
+                        <Slider fx:id="guestAnimalAllergySlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="HOST_HAS_ANIMAL" />
+                        <Slider fx:id="hostHasAnimalSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="GUEST_FOOD_CONSTRAINT" />
+                        <Slider fx:id="guestFoodConstraintSlider" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="HOST_FOOD" />
+                        <Slider fx:id="hostFoodSlider" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="HOBBIES" />
+                        <Slider fx:id="hobbiesSlider" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="GENDER" />
+                        <Slider fx:id="genderSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label prefWidth="160" text="PAIR_GENDER" />
+                        <Slider fx:id="pairGenderSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                    </HBox>
+                </children>
+            </VBox>
+
+            
+            <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="2">
+                <children>
+                    <ImageView fitHeight="60.0" fitWidth="60.0" />
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
+                    <Label text="Gender:" />
+                    <Label text="Country:" />
+                    <Label text="Hobbies:" />
+                    <Label text="Birth date:" />
+                    <Label text="Pair gender:" />
+                    <Label text="Guest animal:" />
+                    <Label text="Host has animal:" />
+                    <Label text="Guest food constraint:" />
+                    <Label text="Host food:" />
+                    <Label text="History:" />
+                </children>
+            </VBox>
+         <rowConstraints>
+            <RowConstraints />
+         </rowConstraints>
+
+        </GridPane>
+    </center>
+</BorderPane>
