@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TitledPane?>
@@ -11,7 +13,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #F4F6F8;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.Page1Controler">
+<BorderPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #F4F6F8;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.Page1Controller">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #2C3E50;">
@@ -33,13 +35,24 @@
             <children>
                 <TextField maxWidth="400.0" promptText="Rechercher..." />
                 <TextArea prefRowCount="3" prefWidth="600.0" wrapText="true" />
-                
-                <VBox alignment="CENTER" prefHeight="180.0" prefWidth="600.0" style="-fx-border-color: grey; -fx-border-style: dashed; -fx-border-width: 2; -fx-background-color: white;">
-                    <children>
-                        <Label style="-fx-font-size: 40px;" text="⬆" />
-                        <Label style="-fx-font-size: 14px;" text="Déposez un fichier ici (CSV)" />
-                    </children>
-                </VBox>
+            <TextField fx:id="cheminCSV" maxWidth="400.0" promptText="Entrer le nom du fichier CSV..." />
+            <Button id="importer" onAction="#ouvertureCSV" text="Importer" />
+            <TableView fx:id="fichierCSV" prefHeight="200.0" prefWidth="200.0">
+              <columns>
+                  <TableColumn fx:id="colFORENAME" prefWidth="75.0" text="FORENAME" />
+                  <TableColumn fx:id="colNAME" prefWidth="75.0" text="NAME" />
+                  <TableColumn fx:id="colCOUNTRY" prefWidth="75.0" text="COUNTRY" />
+                  <TableColumn fx:id="colBIRTH_DATE" prefWidth="75.0" text="BIRTH_DATE" />
+                  <TableColumn fx:id="colGUEST_ANIMAL_ALLERGY" prefWidth="75.0" text="GUEST_ANIMAL_ALLERGY" />
+                  <TableColumn fx:id="colHOST_HAS_ANIMAL" prefWidth="75.0" text="HOST_HAS_ANIMAL" />
+                  <TableColumn fx:id="colGUEST_FOOD_CONSTRAINT" prefWidth="75.0" text="GUEST_FOOD_CONSTRAINT" />
+                  <TableColumn fx:id="colHOST_FOOD" prefWidth="75.0" text="HOST_FOOD" />
+                  <TableColumn fx:id="colHOBBIES" prefWidth="75.0" text="HOBBIES" />
+                  <TableColumn fx:id="colGENDER" prefWidth="75.0" text="GENDER" />
+                  <TableColumn fx:id="colPAIR_GENDER" prefWidth="75.0" text="PAIR_GENDER" />
+                  <TableColumn fx:id="colHISTORY" prefWidth="75.0" text="HISTORY" />
+              </columns>
+            </TableView>
             </children>
         </VBox>
     </center>
@@ -97,16 +110,6 @@
                                 <Button prefHeight="25.0" prefWidth="180.0" text="Suppression d'un adolescent" />
                         <Button layoutX="20.0" layoutY="55.0" prefHeight="25.0" prefWidth="180.0" text="Appariement de force" />
                         <Button layoutX="20.0" layoutY="90.0" prefHeight="25.0" prefWidth="180.0" text="Appariement automatique" />
-                            </children>
-                        </VBox>
-                    </content>
-                </TitledPane>
-
-                <TitledPane expanded="true" text="Paramètres">
-                    <content>
-                        <VBox spacing="10.0">
-                            <children>
-                                <Button text="Préférences" />
                             </children>
                         </VBox>
                     </content>
