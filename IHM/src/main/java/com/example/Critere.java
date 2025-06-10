@@ -21,7 +21,7 @@ public enum Critere {
     HISTORY('t', 100);
 
     private char type;
-    private int poids = 1;
+    private int poids;
 
     /**
      * Constructeur de l’énumération Critere.

@@ -39,7 +39,6 @@ public class Affectation implements Serializable {
                 for(int j=i+1; j<listAdolescents.length; j++) {
                     if(!this.plateforme_Affectation.containsKey(listAdolescents[j])) {
                         a2 = listAdolescents[j];
-                        System.out.println(i + " > " + j + " :\n");
                         if(a1.calculAffinite(a2) > max) {
                             max = a1.calculAffinite(a2);
                             indice = j;
@@ -52,14 +51,10 @@ public class Affectation implements Serializable {
                 }
             }
         }
-        for(Adolescent a : listAdolescents) {
-            System.out.println(a.getPrenom() + " " + a.getNom());
-            if(plateforme_Affectation.containsKey(a)) {
-                System.out.println(plateforme_Affectation.get(a).getPrenom() + " " + plateforme_Affectation.get(a).getNom());
-            }
-            System.out.println();
-        }
     }
+
+    
+        
 
     public Adolescent getAppariement(Adolescent a) {
         if(this.plateforme_Affectation.containsKey(a)) {

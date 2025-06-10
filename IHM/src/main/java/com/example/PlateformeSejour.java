@@ -172,7 +172,6 @@ public class PlateformeSejour {
                         tab[k][j] = "" + tab[k][j] + line.charAt(i);
                     } else {
                         if(j>=3) {
-                            System.out.println("Critere : " + critereValues[j-3] + " / String : " + tab[k][j]);
                             critereMap.put(critereValues[j-3], tab[k][j]);
                         }
                         j++;
@@ -217,7 +216,6 @@ public class PlateformeSejour {
                         tab[k][j] = "" + tab[k][j] + line.charAt(i);
                     } else {
                         if(j>=3) {
-                            System.out.println("Critere : " + critereValues[j-3] + " / String : " + tab[k][j]);
                             critereMap.put(critereValues[j-3], tab[k][j]);
                         }
                         j++;

@@ -109,30 +109,25 @@ public class Adolescent implements Serializable {
         int scoreAffinite = 100;
 
         // Vérification de la différence d'âge
-        System.out.println(this.affiniteAge(a, importanceCritere));
         scoreAffinite -= this.affiniteAge(a, importanceCritere);
 
         // Gestion des allergies aux animaux
-        System.out.println(this.affiniteAllergie(a, importanceCritere));
         scoreAffinite -= this.affiniteAllergie(a, importanceCritere);
 
         // Comparaison des préférences alimentaires
-        System.out.println(this.affinitePreferenceAlimentaire(a, importanceCritere));
         scoreAffinite -= this.affinitePreferenceAlimentaire(a, importanceCritere);
 
         // Gestion des hobbies
-        ArrayList<String> tabHobbies1 = creationListeHobbies(this);
+        ArrayList<String> tabHobbies1 = Adolescent.creationListeHobbies(this);
 
-        ArrayList<String> tabHobbies2 = creationListeHobbies(a);
+        ArrayList<String> tabHobbies2 = Adolescent.creationListeHobbies(a);
         
         int nbHobbiesCommun = calculHobbiesCommun(tabHobbies1, tabHobbies2);
         
         // Gestion du score basé sur les hobbies en commun
-        System.out.println(this.affiniteHobbies(a, importanceCritere, nbHobbiesCommun));
         scoreAffinite -= affiniteHobbies(a, importanceCritere, nbHobbiesCommun);
 
         // Comparaison des genres
-        System.out.println(this.affiniteGenre(a, importanceCritere));
         scoreAffinite -= affiniteGenre(a, importanceCritere);
 
         return scoreAffinite;
@@ -147,9 +142,8 @@ public class Adolescent implements Serializable {
     }
 
     public int affiniteAllergie(Adolescent a, int[] importanceCritere) {
-        System.out.println(this.critere.get("GUEST_ANIMAL_ALLERGY") + " / " + a.critere.get("HOST_HAS_ANIMAL"));
-        if ("oui".equals(this.critere.get("GUEST_ANIMAL_ALLERGY"))) {
-            if ("oui".equals(a.critere.get("HOST_HAS_ANIMAL"))) {
+        if ("oui".equals(this.critere.get(Critere.GUEST_ANIMAL_ALLERGY))) {
+            if ("oui".equals(a.critere.get(Critere.HOST_HAS_ANIMAL))) {
                 return importanceCritere[1];
             }
         }
@@ -157,8 +151,8 @@ public class Adolescent implements Serializable {
     }
 
     public int affinitePreferenceAlimentaire(Adolescent a, int[] importanceCritere) {
-        if (this.critere.get("GUEST_FOOD") != null && a.critere.get("HOST_FOOD") != null) {
-            if (!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
+        if (this.critere.get(Critere.GUEST_FOOD_CONSTRAINT) != null && a.critere.get(Critere.HOST_FOOD) != null) {
+            if (!this.critere.get(Critere.GUEST_FOOD_CONSTRAINT).equals(a.critere.get(Critere.HOST_FOOD))) {
                 return importanceCritere[2];
             }
         }
@@ -180,10 +174,10 @@ public class Adolescent implements Serializable {
 
     public int affiniteGenre(Adolescent a, int[] importanceCritere) {
         int retour = 0;
-        if (!this.critere.getOrDefault("PAIR_GENDER", "").equals(a.critere.getOrDefault("GENDER", ""))) {
+        if (!this.critere.getOrDefault(Critere.PAIR_GENDER, "").equals(a.critere.getOrDefault(Critere.GENDER, ""))) {
             retour += importanceCritere[4];
         }
-        if (this.critere.getOrDefault("GENDER", "").equals(a.critere.getOrDefault("PAIR_GENDER", ""))) {
+        if (this.critere.getOrDefault(Critere.GENDER, "").equals(a.critere.getOrDefault(Critere.PAIR_GENDER, ""))) {
             retour += importanceCritere[5];
         }
         return retour;
@@ -201,10 +195,10 @@ public class Adolescent implements Serializable {
         return nbHobbiesCommun;
     }
 
-    public ArrayList<String> creationListeHobbies(Adolescent a) {
+    public static ArrayList<String> creationListeHobbies(Adolescent a) {
         ArrayList<String> tabHobbies = new ArrayList<>();
         int debut = 0;
-        String hobbiesA = a.critere.get("HOBBIES");
+        String hobbiesA = a.critere.get(Critere.HOBBIES);
         if (hobbiesA != null) {
             for (int i = 0; i < hobbiesA.length(); i++) {
                 if (hobbiesA.charAt(i) == ',') {
@@ -288,6 +282,14 @@ public class Adolescent implements Serializable {
             }
         }
     }
+
+    public boolean equals(String prenom, String nom) {
+        if(this.getPrenom() != null && this.getNom() != null && prenom != null && nom != null) {
+            return (this.getPrenom().equals(prenom) && this.getNom().equals(nom));
+        }
+        return false;
+    }
+
     /**
      * Sérialise l'objet courant dans un fichier.
      * Le fichier est nommé d'après le prénom et le nom de l'adolescent.

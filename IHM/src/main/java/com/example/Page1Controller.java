@@ -19,6 +19,7 @@ public class Page1Controller {
     public PlateformeSejour plateformeSejour;
     public Affectation affectation;
     public ObservableList<String> selection;
+    public Adolescent[] listAdolescents;
 
 
     @FXML
@@ -112,9 +113,17 @@ public class Page1Controller {
             map.put(Critere.HISTORY, fichierCSV.getItems().get(i).get(11));
             listAdolescents[i] = new Adolescent(forename, name, date, gender, country, map);
         }
+        this.listAdolescents = listAdolescents;
         affectation = new Affectation();
         affectation.affectationAutomatique(listAdolescents);
-        System.out.println("OK");
+        System.out.println("\n\n\n");
+        for(Adolescent a : listAdolescents) {
+            System.out.println(a.getPrenom() + " " + a.getNom());
+            if(affectation.plateforme_Affectation.containsKey(a)) {
+                System.out.println(affectation.plateforme_Affectation.get(a).getPrenom() + " " + affectation.plateforme_Affectation.get(a).getNom());
+            }
+            System.out.println();
+        }
     }
 
     @FXML
@@ -124,7 +133,7 @@ public class Page1Controller {
         if (selectedObject != null) {
             FXMLLoader loader = App.setRoot("page2");
             Page2Controller page2Controller = loader.getController();
-            page2Controller.setMyObject(selectedObject, this.affectation);
+            page2Controller.setMyObject(selectedObject, this.affectation, this.listAdolescents);
         }
     }
 }
