@@ -86,7 +86,7 @@ public class Page1Controller {
         }
         fichierCSV.setItems(lignes);
     }
-    
+
     @FXML
     private void appariementAutomatique() throws IOException {
         String forename, name, country, gender;

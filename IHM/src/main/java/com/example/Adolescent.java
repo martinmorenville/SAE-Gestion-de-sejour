@@ -239,6 +239,8 @@ public class Adolescent implements Serializable {
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans lactose") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegan") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans noix") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegetalien") &&
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans arachides") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("")) {
                 throw new CritereInvalideException("Critere Invalide : critere GUEST_FOOD_CONSTRAINT invalide");
             }
@@ -264,6 +266,8 @@ public class Adolescent implements Serializable {
                 !critereMap.get(Critere.HOST_FOOD).equals("sans lactose") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("vegan") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("sans noix") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("vegetalien") &&
+                !critereMap.get(Critere.HOST_FOOD).equals("sans arachides") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("")) {
                 throw new CritereInvalideException("Critere Invalide : critere HOST_FOOD invalide");
             }
