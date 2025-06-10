@@ -61,35 +61,35 @@
                 <children>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="BIRTH_DATE" />
-                        <Slider fx:id="birthDateSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="birthDateSlider" disable="true" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="GUEST_ANIMAL_ALLERGY" />
-                        <Slider fx:id="guestAnimalAllergySlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="guestAnimalAllergySlider" disable="true" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="HOST_HAS_ANIMAL" />
-                        <Slider fx:id="hostHasAnimalSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="hostHasAnimalSlider" disable="true" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="GUEST_FOOD_CONSTRAINT" />
-                        <Slider fx:id="guestFoodConstraintSlider" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="guestFoodConstraintSlider" disable="true" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="HOST_FOOD" />
-                        <Slider fx:id="hostFoodSlider" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="hostFoodSlider" disable="true" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="HOBBIES" />
-                        <Slider fx:id="hobbiesSlider" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="hobbiesSlider" disable="true" majorTickUnit="25" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="GENDER" />
-                        <Slider fx:id="genderSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="genderSlider" disable="true" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="PAIR_GENDER" />
-                        <Slider fx:id="pairGenderSlider" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="pairGenderSlider" disable="true" blockIncrement="1.0" majorTickUnit="25" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                 </children>
             </VBox>
