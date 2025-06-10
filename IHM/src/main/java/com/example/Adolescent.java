@@ -105,66 +105,80 @@ public class Adolescent implements Serializable {
      * @return score d'affinité, un int qui permet de savoir si il sont compatible
      */
     public int calculAffinite(Adolescent a, int[] importanceCritere) {
-        int scoreAffinite=100;
+        int scoreAffinite = 100;
+
         // Vérification de la différence d'âge
-        if(this.getAge()-a.getAge() > 18 || this.getAge()-a.getAge() < -18) {
+        if (this.getAge() - a.getAge() > 18 || this.getAge() - a.getAge() < -18) {
             scoreAffinite -= importanceCritere[0];
         }
+
         // Gestion des allergies aux animaux
-        if(this.critere.get("GUEST_ANIMAL_ALLERGY").equals("true")) {
-            if(a.critere.get("HOST_HAS_ANIMAL").equals("true")) {
+        if ("true".equals(this.critere.get("GUEST_ANIMAL_ALLERGY"))) {
+            if ("true".equals(a.critere.get("HOST_HAS_ANIMAL"))) {
                 scoreAffinite -= importanceCritere[1];
             }
         }
+
         // Comparaison des préférences alimentaires
-        if(this.critere.get("Guest_FOOD")!=null && a.critere.get("HOST_FOOD")!=null) {
-            if(!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
+        if (this.critere.get("GUEST_FOOD") != null && a.critere.get("HOST_FOOD") != null) {
+            if (!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
                 scoreAffinite -= importanceCritere[2];
             }
         }
+
         // Gestion des hobbies
-        ArrayList<String> tabHobbies1 = new ArrayList<String>();
+        ArrayList<String> tabHobbies1 = new ArrayList<>();
         int debut = 0;
-        for(int i=0; i<this.critere.get("HOBBIES").length(); i++) {
-            if(this.critere.get("HOBBIES").charAt(i) == ',') {
-                tabHobbies1.add(this.critere.get("HOBBIES").substring(debut, i));
-                debut = i;
+        String hobbiesThis = this.critere.get("HOBBIES");
+        if (hobbiesThis != null) {
+            for (int i = 0; i < hobbiesThis.length(); i++) {
+                if (hobbiesThis.charAt(i) == ',') {
+                    tabHobbies1.add(hobbiesThis.substring(debut, i).trim());
+                    debut = i + 1;
+                }
             }
+            tabHobbies1.add(hobbiesThis.substring(debut).trim());
         }
-        tabHobbies1.add(this.critere.get("HOBBIES").substring(debut, this.critere.get("HOBBIES").length()));
-        ArrayList<String> tabHobbies2 = new ArrayList<String>();
+
+        ArrayList<String> tabHobbies2 = new ArrayList<>();
         debut = 0;
-        for(int i=0; i<a.critere.get("HOBBIES").length(); i++) {
-            if(a.critere.get("HOBBIES").charAt(i) == ',') {
-                tabHobbies2.add(a.critere.get("HOBBIES").substring(debut, i));
-                debut = i;
+        String hobbiesA = a.critere.get("HOBBIES");
+        if (hobbiesA != null) {
+            for (int i = 0; i < hobbiesA.length(); i++) {
+                if (hobbiesA.charAt(i) == ',') {
+                    tabHobbies2.add(hobbiesA.substring(debut, i).trim());
+                    debut = i + 1;
+                }
             }
+            tabHobbies2.add(hobbiesA.substring(debut).trim());
         }
-        tabHobbies1.add(a.critere.get("HOBBIES").substring(debut, a.critere.get("HOBBIES").length()));
+
         int nbHobbiesCommun = 0;
-        for(int i=0; i<tabHobbies1.size(); i++) {
-            for(int j=0; i<tabHobbies2.size(); j++) {
-                if(tabHobbies1.get(i).equals(tabHobbies2.get(j))) {
+        for (String h1 : tabHobbies1) {
+            for (String h2 : tabHobbies2) {
+                if (h1.equalsIgnoreCase(h2)) {
                     nbHobbiesCommun++;
                 }
             }
         }
+
         // Gestion du score basé sur les hobbies en commun
-        if(nbHobbiesCommun==0) {
-            if(this.pays.equals("France")) {
+        if (nbHobbiesCommun == 0) {
+            if ("France".equals(this.pays)) {
                 scoreAffinite -= 100;
             } else {
-                scoreAffinite -= importanceCritere[3]*2;
+                scoreAffinite -= importanceCritere[3] * 2;
             }
-        } else if (nbHobbiesCommun==1) {
+        } else if (nbHobbiesCommun == 1) {
             scoreAffinite -= importanceCritere[3];
         }
+
         // Comparaison des genres
-        if(!this.critere.get("PAIR_GENDER").equals(a.critere.get("GENDER"))) {
+        if (!this.critere.getOrDefault("PAIR_GENDER", "").equals(a.critere.getOrDefault("GENDER", ""))) {
             scoreAffinite -= importanceCritere[4];
         }
 
-        if(this.critere.get("GENDER").equals(a.critere.get("PAIR_GENDER"))) {
+        if (this.critere.getOrDefault("GENDER", "").equals(a.critere.getOrDefault("PAIR_GENDER", ""))) {
             scoreAffinite -= importanceCritere[5];
         }
 
@@ -192,7 +206,8 @@ public class Adolescent implements Serializable {
         if(critereMap == null) {
             throw new CritereInvalideException("Critere invalide : critere null");
         } else {
-            if (!critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegetarien") &&
+            if (critereMap.get(Critere.GUEST_FOOD_CONSTRAINT) == null ||
+                !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegetarien") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans gluten") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("sans lactose") &&
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("vegan") &&
@@ -200,20 +215,24 @@ public class Adolescent implements Serializable {
                 !critereMap.get(Critere.GUEST_FOOD_CONSTRAINT).equals("")) {
                 throw new CritereInvalideException("Critere Invalide : critere GUEST_FOOD_CONSTRAINT invalide");
             }
-            if (!critereMap.get(Critere.GENDER).equals("femme") &&
+            if (critereMap.get(Critere.GENDER) == null ||
+                !critereMap.get(Critere.GENDER).equals("femme") &&
                 !critereMap.get(Critere.GENDER).equals("homme") &&
                 !critereMap.get(Critere.GENDER).equals("autre")) {
                 throw new CritereInvalideException("Critere invalide : critere GENDER invalide");
             }
-            if (!critereMap.get(Critere.GUEST_ANIMAL_ALLERGY).equals("oui") &&
+            if (critereMap.get(Critere.GUEST_ANIMAL_ALLERGY) == null ||
+                !critereMap.get(Critere.GUEST_ANIMAL_ALLERGY).equals("oui") &&
                 !critereMap.get(Critere.GUEST_ANIMAL_ALLERGY).equals("non")) {
                 throw new CritereInvalideException("Critere invalide : critere GUEST_ANIMAL_ALLERGY invalide");
             }
-            if (!critereMap.get(Critere.HOST_HAS_ANIMAL).equals("oui") &&
+            if (critereMap.get(Critere.HOST_HAS_ANIMAL) == null ||
+                !critereMap.get(Critere.HOST_HAS_ANIMAL).equals("oui") &&
                 !critereMap.get(Critere.HOST_HAS_ANIMAL).equals("non")) {
                 throw new CritereInvalideException("Critere invalide : critere HOST_HAS_ANIMAL invalide");
             }
-            if (!critereMap.get(Critere.HOST_FOOD).equals("vegetarien") &&
+            if (critereMap.get(Critere.HOST_FOOD) == null ||
+                !critereMap.get(Critere.HOST_FOOD).equals("vegetarien") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("sans gluten") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("sans lactose") &&
                 !critereMap.get(Critere.HOST_FOOD).equals("vegan") &&
@@ -221,13 +240,15 @@ public class Adolescent implements Serializable {
                 !critereMap.get(Critere.HOST_FOOD).equals("")) {
                 throw new CritereInvalideException("Critere Invalide : critere HOST_FOOD invalide");
             }
-            if (!critereMap.get(Critere.PAIR_GENDER).equals("femme") &&
+            if (critereMap.get(Critere.PAIR_GENDER) == null ||
+                !critereMap.get(Critere.PAIR_GENDER).equals("femme") &&
                 !critereMap.get(Critere.PAIR_GENDER).equals("homme") &&
                 !critereMap.get(Critere.PAIR_GENDER).equals("other") &&
                 !critereMap.get(Critere.PAIR_GENDER).equals("")) {
                 throw new CritereInvalideException("Critere invalide : critere PAIR_GENDER invalide");
             }
-            if (!critereMap.get(Critere.HISTORY).equals("same") &&
+            if (critereMap.get(Critere.HISTORY) == null ||
+                !critereMap.get(Critere.HISTORY).equals("same") &&
                 !critereMap.get(Critere.HISTORY).equals("other") &&
                 !critereMap.get(Critere.HISTORY).equals("")) {
                 throw new CritereInvalideException("Critere invalide : critere HISTORY invalide");

@@ -5,8 +5,6 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.crypto.AEADBadTagException;
-
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -100,15 +98,20 @@ public class Page1Controller {
                                  Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
                                  Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
             map = new HashMap<Critere, String>();
-            map.put(Critere.BIRTH_DATE, fichierCSV.getItems().get(i).get(3));
-            map.put(Critere.GUEST_ANIMAL_ALLERGY, fichierCSV.getItems().get(i).get(4));
-            map.put(Critere.HOST_HAS_ANIMAL, fichierCSV.getItems().get(i).get(5));
-            map.put(Critere.GUEST_FOOD_CONSTRAINT, fichierCSV.getItems().get(i).get(6));
-            map.put(Critere.HOST_FOOD, fichierCSV.getItems().get(i).get(7));
-            map.put(Critere.HOBBIES, fichierCSV.getItems().get(i).get(8));
-            map.put(Critere.GENDER, fichierCSV.getItems().get(i).get(9));
-            map.put(Critere.PAIR_GENDER, fichierCSV.getItems().get(i).get(10));
-            map.put(Critere.HISTORY, fichierCSV.getItems().get(i).get(11));
+            map.put(Critere.BIRTH_DATE, "" + fichierCSV.getItems().get(i).get(3));
+            map.put(Critere.GUEST_ANIMAL_ALLERGY, "" + fichierCSV.getItems().get(i).get(4));
+            map.put(Critere.HOST_HAS_ANIMAL, "" + fichierCSV.getItems().get(i).get(5));
+            map.put(Critere.GUEST_FOOD_CONSTRAINT, "" + fichierCSV.getItems().get(i).get(6));
+            map.put(Critere.HOST_FOOD, "" + fichierCSV.getItems().get(i).get(7));
+            map.put(Critere.HOBBIES, "" + fichierCSV.getItems().get(i).get(8));
+            map.put(Critere.GENDER, "" + fichierCSV.getItems().get(i).get(9));
+            map.put(Critere.PAIR_GENDER, "" + fichierCSV.getItems().get(i).get(10));
+            map.put(Critere.HISTORY, "" + fichierCSV.getItems().get(i).get(11));
+            for(int j=3; j<12; j++) {
+                if(fichierCSV.getItems().get(i).get(j) == null) {
+                    System.out.println("ERREUR NULL");
+                }
+            }
             listAdolescents[i] = new Adolescent(forename, name, date, gender, country, map);
         }
         affectation = new Affectation();

@@ -10,7 +10,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -65,13 +64,6 @@ public class PlateformeSejour {
         this.adolescents[derniereLigne][11] = a.getCritere().get("HISTORY");
         return true;
     }
-
-    private String nom;
-    private String prenom;
-    private LocalDate dateNaissance;
-    private String genre;
-    private String pays;
-    private Map<Critere, String> critere;
 
     /**
      * Ajoute plusieurs adolescents à la plateforme.
