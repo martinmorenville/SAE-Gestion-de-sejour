@@ -33,7 +33,7 @@ public class PlateformeSejour {
      * @param adolescents Liste des adolescents
      */
     public PlateformeSejour(String chemin) {
-        this.chemin = chemin;
+        PlateformeSejour.chemin = chemin;
         PlateformeSejour.nbAdo = this.calculNombreAdo();
         this.adolescents = PlateformeSejour.importer();
     }

@@ -109,7 +109,7 @@
                                 <Button prefHeight="25.0" prefWidth="180.0" text="Suppression d'un appariement" />
                                 <Button prefHeight="25.0" prefWidth="180.0" text="Suppression d'un adolescent" />
                         <Button layoutX="20.0" layoutY="55.0" prefHeight="25.0" prefWidth="180.0" text="Appariement de force" />
-                        <Button layoutX="20.0" layoutY="90.0" prefHeight="25.0" prefWidth="180.0" text="Appariement automatique" />
+                        <Button fx:id="appariementAutomatique" onAction="#appariementAutomatique" layoutX="20.0" layoutY="90.0" prefHeight="25.0" prefWidth="180.0" text="Appariement automatique" />
                             </children>
                         </VBox>
                     </content>

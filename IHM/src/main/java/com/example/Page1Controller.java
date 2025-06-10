@@ -1,6 +1,11 @@
 package com.example;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.crypto.AEADBadTagException;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
@@ -11,6 +16,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 public class Page1Controller {
+
+    public PlateformeSejour plateformeSejour;
+    public Affectation affectation;
+
 
     @FXML
     private TextField cheminCSV;
@@ -65,8 +74,8 @@ public class Page1Controller {
 
     @FXML
     private void ouvertureCSV() throws IOException {
-        PlateformeSejour ps = new PlateformeSejour("IHM/res/" + cheminCSV.getText() + ".csv");
-        String[][] contenuFichierCSV = ps.getAdolescents();
+        this.plateformeSejour = new PlateformeSejour("IHM/res/" + cheminCSV.getText() + ".csv");
+        String[][] contenuFichierCSV = this.plateformeSejour.getAdolescents();
         ObservableList<ObservableList<String>> lignes = FXCollections.observableArrayList();
         fichierCSV.getItems().clear();
         for (String[] row : contenuFichierCSV) {
@@ -74,5 +83,36 @@ public class Page1Controller {
             lignes.add(ligne);
         }
         fichierCSV.setItems(lignes);
+    }
+    
+    @FXML
+    private void appariementAutomatique() throws IOException {
+        String forename, name, country, gender;
+        LocalDate date;
+        Adolescent[] listAdolescents = new Adolescent[fichierCSV.getItems().size()];
+        Map<Critere, String> map;
+        for(int i=0; i<fichierCSV.getItems().size(); i++) {
+            forename = fichierCSV.getItems().get(i).get(0);
+            name = fichierCSV.getItems().get(i).get(1);
+            country = fichierCSV.getItems().get(i).get(2);
+            gender = fichierCSV.getItems().get(i).get(9);
+            date = LocalDate.of(Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(0, 4)),
+                                 Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
+                                 Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
+            map = new HashMap<Critere, String>();
+            map.put(Critere.BIRTH_DATE, fichierCSV.getItems().get(i).get(3));
+            map.put(Critere.GUEST_ANIMAL_ALLERGY, fichierCSV.getItems().get(i).get(4));
+            map.put(Critere.HOST_HAS_ANIMAL, fichierCSV.getItems().get(i).get(5));
+            map.put(Critere.GUEST_FOOD_CONSTRAINT, fichierCSV.getItems().get(i).get(6));
+            map.put(Critere.HOST_FOOD, fichierCSV.getItems().get(i).get(7));
+            map.put(Critere.HOBBIES, fichierCSV.getItems().get(i).get(8));
+            map.put(Critere.GENDER, fichierCSV.getItems().get(i).get(9));
+            map.put(Critere.PAIR_GENDER, fichierCSV.getItems().get(i).get(10));
+            map.put(Critere.HISTORY, fichierCSV.getItems().get(i).get(11));
+            listAdolescents[i] = new Adolescent(forename, name, date, gender, country, map);
+        }
+        affectation = new Affectation();
+        affectation.affectationAutomatique(listAdolescents);
+        System.out.println("OK");
     }
 }

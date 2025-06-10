@@ -172,6 +172,15 @@ public class Adolescent implements Serializable {
     }
 
     /**
+     * Calcule un score d’affinité avec un autre adolescent selon les critères.
+     * @param a l'autre adolescent
+     * @return score d'affinité, un int qui permet de savoir si il sont compatible
+     */
+    public int calculAffinite(Adolescent a) {
+        return this.calculAffinite(a, new int[]{10, 100, 100, 10, 20, 20});
+    }
+
+    /**
      * Vérifie la validité des critères fournis dans une carte de critères.
      * Les valeurs doivent correspondre à des choix pré-définis pour être valides.
      *

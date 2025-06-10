@@ -3,7 +3,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
  
 
 
@@ -16,15 +17,44 @@ public class Affectation implements Serializable {
     //info pour l'import du fichier CSV
 
     //tableaux d'ado pour les affectation
-    public ArrayList<Adolescent> plateforme_Affectation;
+    public Map<Adolescent, Adolescent> plateforme_Affectation;
     
     /**
      * Constructeur par défaut de la classe Affectation.
      * Initialise la liste des adolescents affectés.
      */
     public Affectation() {
-        this.plateforme_Affectation = new ArrayList<Adolescent>();
+        this.plateforme_Affectation = new HashMap<Adolescent, Adolescent>();
     }
+
+
+    public void affectationAutomatique(Adolescent[] listAdolescents) {
+        int max;
+        int indice;
+        Adolescent a1, a2;
+        for(int i=0; i<listAdolescents.length; i++) {
+            if(!this.plateforme_Affectation.containsKey(listAdolescents[i])) {
+                a1 = listAdolescents[i];
+                max = 0;
+                indice = -1;
+                for(int j=i+1; j<listAdolescents.length; j++) {
+                    if(!this.plateforme_Affectation.containsKey(listAdolescents[j])) {
+                        a2 = listAdolescents[j];
+                        if(a1.calculAffinite(a2) > max) {
+                            max = a1.calculAffinite(a2);
+                            indice = j;
+                        }
+                    }
+                }
+                if(indice != -1) {
+                    this.plateforme_Affectation.put(a1, listAdolescents[indice]);
+                    this.plateforme_Affectation.put(listAdolescents[indice], a1);
+                }
+            }
+        }
+    }
+
+
 
     /**
      * Sérialise l'objet courant (instance de Affectation) dans un fichier.
