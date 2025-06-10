@@ -28,6 +28,9 @@ public enum Critere {
      * @param type Type associé au critère
      * @param i 
      */
+    private Critere(char type) {
+        this.type = type;
+}
     private Critere(char type, int poids) {
         this.type = type;
         this.poids = poids;
