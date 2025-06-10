@@ -10,29 +10,42 @@ import java.io.ObjectOutputStream;
  * @since 2025
  */
 public enum Critere {
-    BIRTH_DATE('d'),
-    GUEST_ANIMAL_ALLERGY('b'),
-    HOST_HAS_ANIMAL('b'),
-    GUEST_FOOD_CONSTRAINT('t'),
-    HOST_FOOD('t'),
-    HOBBIES('t'),
-    GENDER('t'),
-    PAIR_GENDER('t'),
-    HISTORY('t');
+    BIRTH_DATE('d', 10),
+    GUEST_ANIMAL_ALLERGY('b', 100),
+    HOST_HAS_ANIMAL('b', 100),
+    GUEST_FOOD_CONSTRAINT('t', 100),
+    HOST_FOOD('t', 100),
+    HOBBIES('t', 10),
+    GENDER('t', 20),
+    PAIR_GENDER('t', 20),
+    HISTORY('t', 100);
 
     private char type;
+    private int poids = 1;
 
     /**
      * Constructeur de l’énumération Critere.
      * @param type Type associé au critère
+     * @param i 
      */
-    private Critere(char type) {
+    private Critere(char type, int poids) {
         this.type = type;
+        this.poids = poids;
     }
 
     //Renvoie le type associé au critère.
     private char getType() {
         return this.type;
+    }
+
+    //Renvoie le poids associé au critère
+    public int getPoids() {
+        return poids;
+    }
+
+    //permet de mettre un poids à un critère
+    public void setPoids(int poids) {
+        this.poids = poids;
     }
 
 /**

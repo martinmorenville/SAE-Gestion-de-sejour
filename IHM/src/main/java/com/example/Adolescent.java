@@ -7,8 +7,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.Map;
 import java.util.ArrayList;
+import java.util.Map;
 
     /**
      * Représente un adolescent avec ses informations personnelles et critères de compatibilité.
@@ -94,7 +94,8 @@ public class Adolescent implements Serializable {
      * @see #calculAffinite(Adolescent)
      */
     public boolean estCompatibleAvec(Adolescent a) {
-        int[] importanceCritere = new int[]{10, 100, 100, 10, 20, 20};
+        //int[] importanceCritere = new int[]{10, 100, 100, 10, 20, 20};
+        int[] importanceCritere = new int[]{Critere.BIRTH_DATE.getPoids(), Critere.GUEST_ANIMAL_ALLERGY.getPoids(), Critere.GUEST_FOOD_CONSTRAINT.getPoids(), Critere.HOBBIES.getPoids(), Critere.GENDER.getPoids(), Critere.PAIR_GENDER.getPoids()};
         return this.calculAffinite(a, importanceCritere)>0;
     }
 
@@ -221,8 +222,9 @@ public class Adolescent implements Serializable {
      * @param a l'autre adolescent
      * @return score d'affinité, un int qui permet de savoir si il sont compatible
      */
+    /**new int[]{10, 100, 100, 10, 20, 20}*/
     public int calculAffinite(Adolescent a) {
-        return this.calculAffinite(a, new int[]{10, 100, 100, 10, 20, 20});
+        return this.calculAffinite(a, new int[]{Critere.BIRTH_DATE.getPoids(), Critere.HOST_HAS_ANIMAL.getPoids(), Critere.HOST_FOOD.getPoids(), Critere.HOBBIES.getPoids(), Critere.GENDER.getPoids(), Critere.PAIR_GENDER.getPoids()} );
     }
 
     /**
