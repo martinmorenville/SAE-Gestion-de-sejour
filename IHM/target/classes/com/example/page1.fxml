@@ -68,33 +68,33 @@
                             <children>
                                 <HBox spacing="10.0">
                                     <Label prefHeight="17.0" prefWidth="121.0" text="Allergie animaux " />
-                                    <CheckBox text="Oui" />
-                                    <CheckBox text="Non" />
+                                    <CheckBox fx:id="allergieOui" text="Oui" />
+                                    <CheckBox fx:id="allergieNon" text="Non" />
                                 </HBox>
                         <HBox layoutX="20.0" layoutY="20.0" spacing="10.0">
                            <children>
                               <Label prefHeight="17.0" prefWidth="121.0" text="L'hôte a un animal" />
-                              <CheckBox text="Oui" />
-                              <CheckBox text="Non" />
+                              <CheckBox fx:id="animalOui" text="Oui" />
+                              <CheckBox fx:id="animalNon" text="Non" />
                            </children>
                         </HBox>
                         <HBox layoutX="20.0" layoutY="47.0" spacing="10.0">
                            <children>
                               <Label prefHeight="17.0" prefWidth="80.0" text="genre voulu" />
-                              <CheckBox text="F" />
-                              <CheckBox text="M" />
-                              <CheckBox text="other" />
+                              <CheckBox fx:id="pairGenreF" text="F" />
+                              <CheckBox fx:id="pairGenreM" text="M" />
+                              <CheckBox fx:id="pairGenreOther" text="other" />
                            </children>
                         </HBox>
                         <HBox layoutX="20.0" layoutY="74.0" spacing="10.0">
                            <children>
                               <Label prefHeight="17.0" prefWidth="80.0" text="genre" />
-                              <CheckBox text="F" />
-                              <CheckBox text="M" />
-                              <CheckBox text="other" />
+                              <CheckBox fx:id="genreF" text="F" />
+                              <CheckBox fx:id="genreM" text="M" />
+                              <CheckBox fx:id="genreOther" text="other" />
                            </children>
                         </HBox>
-                                <Button text="Appliquer" />
+                                <Button text="Appliquer" onAction="#appliquerFiltres"/>
                             </children>
                         </VBox>
                     </content>

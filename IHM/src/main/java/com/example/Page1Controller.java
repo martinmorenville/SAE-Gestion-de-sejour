@@ -10,6 +10,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -126,5 +127,5 @@ public class Page1Controller {
             Page2Controller page2Controller = loader.getController();
             page2Controller.setMyObject(selectedObject, this.affectation);
         }
-    }
+    }    
 }
