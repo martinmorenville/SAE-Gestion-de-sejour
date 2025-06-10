@@ -9,6 +9,7 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -17,6 +18,7 @@ public class Page1Controller {
 
     public PlateformeSejour plateformeSejour;
     public Affectation affectation;
+    public ObservableList<String> selection;
 
 
     @FXML
@@ -48,6 +50,7 @@ public class Page1Controller {
     private TableColumn<ObservableList<String>, String> colPAIR_GENDER;
     @FXML
     private TableColumn<ObservableList<String>, String> colHISTORY;
+
 
     @FXML
     private void onPreferencesClicked() throws IOException {
@@ -98,24 +101,30 @@ public class Page1Controller {
                                  Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
                                  Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
             map = new HashMap<Critere, String>();
-            map.put(Critere.BIRTH_DATE, "" + fichierCSV.getItems().get(i).get(3));
-            map.put(Critere.GUEST_ANIMAL_ALLERGY, "" + fichierCSV.getItems().get(i).get(4));
-            map.put(Critere.HOST_HAS_ANIMAL, "" + fichierCSV.getItems().get(i).get(5));
-            map.put(Critere.GUEST_FOOD_CONSTRAINT, "" + fichierCSV.getItems().get(i).get(6));
-            map.put(Critere.HOST_FOOD, "" + fichierCSV.getItems().get(i).get(7));
-            map.put(Critere.HOBBIES, "" + fichierCSV.getItems().get(i).get(8));
-            map.put(Critere.GENDER, "" + fichierCSV.getItems().get(i).get(9));
-            map.put(Critere.PAIR_GENDER, "" + fichierCSV.getItems().get(i).get(10));
-            map.put(Critere.HISTORY, "" + fichierCSV.getItems().get(i).get(11));
-            for(int j=3; j<12; j++) {
-                if(fichierCSV.getItems().get(i).get(j) == null) {
-                    System.out.println("ERREUR NULL");
-                }
-            }
+            map.put(Critere.BIRTH_DATE, fichierCSV.getItems().get(i).get(3));
+            map.put(Critere.GUEST_ANIMAL_ALLERGY, fichierCSV.getItems().get(i).get(4));
+            map.put(Critere.HOST_HAS_ANIMAL, fichierCSV.getItems().get(i).get(5));
+            map.put(Critere.GUEST_FOOD_CONSTRAINT, fichierCSV.getItems().get(i).get(6));
+            map.put(Critere.HOST_FOOD, fichierCSV.getItems().get(i).get(7));
+            map.put(Critere.HOBBIES, fichierCSV.getItems().get(i).get(8));
+            map.put(Critere.GENDER, fichierCSV.getItems().get(i).get(9));
+            map.put(Critere.PAIR_GENDER, fichierCSV.getItems().get(i).get(10));
+            map.put(Critere.HISTORY, fichierCSV.getItems().get(i).get(11));
             listAdolescents[i] = new Adolescent(forename, name, date, gender, country, map);
         }
         affectation = new Affectation();
         affectation.affectationAutomatique(listAdolescents);
         System.out.println("OK");
+    }
+
+    @FXML
+    private void rechercheAppariement() throws IOException {
+        ObservableList<String> selectedObject = fichierCSV.getSelectionModel().getSelectedItem();
+
+        if (selectedObject != null) {
+            FXMLLoader loader = App.setRoot("page2");
+            Page2Controller page2Controller = loader.getController();
+            page2Controller.setMyObject(selectedObject, this.affectation);
+        }
     }
 }

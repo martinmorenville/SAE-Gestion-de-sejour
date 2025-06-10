@@ -17,8 +17,8 @@ import java.util.ArrayList;
      * @since 2025
      */
 public class Adolescent implements Serializable {
-    private String nom;
     private String prenom;
+    private String nom;
     private LocalDate dateNaissance;
     private String genre;
     private String pays;
@@ -26,14 +26,14 @@ public class Adolescent implements Serializable {
 
     /**
      * Constructeur de la classe Adolescent.
-     * @param nom Nom de l'adolescent
      * @param prenom Prénom de l'adolescent
+     * @param nom Nom de l'adolescent
      * @param dateNaissance Date de naissance
      * @param genre Genre
      * @param pays Pays d'origine
      * @param critere Map contenant les critères personnels
      */
-    public Adolescent(String nom, String prenom, LocalDate dateNaissance, String genre, String pays, Map<Critere, String> critere) {
+    public Adolescent(String prenom, String nom, LocalDate dateNaissance, String genre, String pays, Map<Critere, String> critere) {
         boolean critereValide = true;
         try {
             controleCritere(critere);
@@ -42,8 +42,8 @@ public class Adolescent implements Serializable {
             critereValide = false;
         }
         if(critereValide == true) {
-            this.nom = nom;
             this.prenom = prenom;
+            this.nom = nom;
             this.dateNaissance = dateNaissance;
             this.genre = genre;
             this.pays = pays;
@@ -58,7 +58,7 @@ public class Adolescent implements Serializable {
 
     //renvoie le Nom.
     public String getNom() {
-        return this.prenom;
+        return this.nom;
     }
 
     //renvoie le Pays.
@@ -108,51 +108,87 @@ public class Adolescent implements Serializable {
         int scoreAffinite = 100;
 
         // Vérification de la différence d'âge
-        if (this.getAge() - a.getAge() > 18 || this.getAge() - a.getAge() < -18) {
-            scoreAffinite -= importanceCritere[0];
-        }
+        System.out.println(this.affiniteAge(a, importanceCritere));
+        scoreAffinite -= this.affiniteAge(a, importanceCritere);
 
         // Gestion des allergies aux animaux
-        if ("true".equals(this.critere.get("GUEST_ANIMAL_ALLERGY"))) {
-            if ("true".equals(a.critere.get("HOST_HAS_ANIMAL"))) {
-                scoreAffinite -= importanceCritere[1];
-            }
-        }
+        System.out.println(this.affiniteAllergie(a, importanceCritere));
+        scoreAffinite -= this.affiniteAllergie(a, importanceCritere);
 
         // Comparaison des préférences alimentaires
-        if (this.critere.get("GUEST_FOOD") != null && a.critere.get("HOST_FOOD") != null) {
-            if (!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
-                scoreAffinite -= importanceCritere[2];
-            }
-        }
+        System.out.println(this.affinitePreferenceAlimentaire(a, importanceCritere));
+        scoreAffinite -= this.affinitePreferenceAlimentaire(a, importanceCritere);
 
         // Gestion des hobbies
-        ArrayList<String> tabHobbies1 = new ArrayList<>();
-        int debut = 0;
-        String hobbiesThis = this.critere.get("HOBBIES");
-        if (hobbiesThis != null) {
-            for (int i = 0; i < hobbiesThis.length(); i++) {
-                if (hobbiesThis.charAt(i) == ',') {
-                    tabHobbies1.add(hobbiesThis.substring(debut, i).trim());
-                    debut = i + 1;
-                }
-            }
-            tabHobbies1.add(hobbiesThis.substring(debut).trim());
-        }
+        ArrayList<String> tabHobbies1 = creationListeHobbies(this);
 
-        ArrayList<String> tabHobbies2 = new ArrayList<>();
-        debut = 0;
-        String hobbiesA = a.critere.get("HOBBIES");
-        if (hobbiesA != null) {
-            for (int i = 0; i < hobbiesA.length(); i++) {
-                if (hobbiesA.charAt(i) == ',') {
-                    tabHobbies2.add(hobbiesA.substring(debut, i).trim());
-                    debut = i + 1;
-                }
-            }
-            tabHobbies2.add(hobbiesA.substring(debut).trim());
-        }
+        ArrayList<String> tabHobbies2 = creationListeHobbies(a);
+        
+        int nbHobbiesCommun = calculHobbiesCommun(tabHobbies1, tabHobbies2);
+        
+        // Gestion du score basé sur les hobbies en commun
+        System.out.println(this.affiniteHobbies(a, importanceCritere, nbHobbiesCommun));
+        scoreAffinite -= affiniteHobbies(a, importanceCritere, nbHobbiesCommun);
 
+        // Comparaison des genres
+        System.out.println(this.affiniteGenre(a, importanceCritere));
+        scoreAffinite -= affiniteGenre(a, importanceCritere);
+
+        return scoreAffinite;
+    }
+
+    public int affiniteAge(Adolescent a, int[] importanceCritere) {
+        if (this.getAge() - a.getAge() > 18 || this.getAge() - a.getAge() < -18) {
+            return importanceCritere[0];
+        } else {
+            return 0;
+        }
+    }
+
+    public int affiniteAllergie(Adolescent a, int[] importanceCritere) {
+        System.out.println(this.critere.get("GUEST_ANIMAL_ALLERGY") + " / " + a.critere.get("HOST_HAS_ANIMAL"));
+        if ("oui".equals(this.critere.get("GUEST_ANIMAL_ALLERGY"))) {
+            if ("oui".equals(a.critere.get("HOST_HAS_ANIMAL"))) {
+                return importanceCritere[1];
+            }
+        }
+        return 0;
+    }
+
+    public int affinitePreferenceAlimentaire(Adolescent a, int[] importanceCritere) {
+        if (this.critere.get("GUEST_FOOD") != null && a.critere.get("HOST_FOOD") != null) {
+            if (!this.critere.get("GUEST_FOOD").equals(a.critere.get("HOST_FOOD"))) {
+                return importanceCritere[2];
+            }
+        }
+        return 0;
+    }
+
+    public int affiniteHobbies(Adolescent a, int[] importanceCritere, int nbHobbiesCommun) {
+        if (nbHobbiesCommun == 0) {
+            if ("France".equals(this.pays)) {
+                return 100;
+            } else {
+                return importanceCritere[3] * 2;
+            }
+        } else if (nbHobbiesCommun == 1) {
+            return importanceCritere[3];
+        }
+        return 0;
+    }
+
+    public int affiniteGenre(Adolescent a, int[] importanceCritere) {
+        int retour = 0;
+        if (!this.critere.getOrDefault("PAIR_GENDER", "").equals(a.critere.getOrDefault("GENDER", ""))) {
+            retour += importanceCritere[4];
+        }
+        if (this.critere.getOrDefault("GENDER", "").equals(a.critere.getOrDefault("PAIR_GENDER", ""))) {
+            retour += importanceCritere[5];
+        }
+        return retour;
+    }
+
+    public int calculHobbiesCommun(ArrayList<String> tabHobbies1, ArrayList<String> tabHobbies2) {
         int nbHobbiesCommun = 0;
         for (String h1 : tabHobbies1) {
             for (String h2 : tabHobbies2) {
@@ -161,28 +197,23 @@ public class Adolescent implements Serializable {
                 }
             }
         }
+        return nbHobbiesCommun;
+    }
 
-        // Gestion du score basé sur les hobbies en commun
-        if (nbHobbiesCommun == 0) {
-            if ("France".equals(this.pays)) {
-                scoreAffinite -= 100;
-            } else {
-                scoreAffinite -= importanceCritere[3] * 2;
+    public ArrayList<String> creationListeHobbies(Adolescent a) {
+        ArrayList<String> tabHobbies = new ArrayList<>();
+        int debut = 0;
+        String hobbiesA = a.critere.get("HOBBIES");
+        if (hobbiesA != null) {
+            for (int i = 0; i < hobbiesA.length(); i++) {
+                if (hobbiesA.charAt(i) == ',') {
+                    tabHobbies.add(hobbiesA.substring(debut, i).trim());
+                    debut = i + 1;
+                }
             }
-        } else if (nbHobbiesCommun == 1) {
-            scoreAffinite -= importanceCritere[3];
+            tabHobbies.add(hobbiesA.substring(debut).trim());
         }
-
-        // Comparaison des genres
-        if (!this.critere.getOrDefault("PAIR_GENDER", "").equals(a.critere.getOrDefault("GENDER", ""))) {
-            scoreAffinite -= importanceCritere[4];
-        }
-
-        if (this.critere.getOrDefault("GENDER", "").equals(a.critere.getOrDefault("PAIR_GENDER", ""))) {
-            scoreAffinite -= importanceCritere[5];
-        }
-
-        return scoreAffinite;
+        return tabHobbies;
     }
 
     /**

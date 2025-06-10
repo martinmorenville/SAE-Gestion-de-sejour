@@ -14,7 +14,6 @@ import java.util.Map;
  * @since 2025
  */
 public class Affectation implements Serializable {
-    //info pour l'import du fichier CSV
 
     //tableaux d'ado pour les affectation
     public Map<Adolescent, Adolescent> plateforme_Affectation;
@@ -40,6 +39,7 @@ public class Affectation implements Serializable {
                 for(int j=i+1; j<listAdolescents.length; j++) {
                     if(!this.plateforme_Affectation.containsKey(listAdolescents[j])) {
                         a2 = listAdolescents[j];
+                        System.out.println(i + " > " + j + " :\n");
                         if(a1.calculAffinite(a2) > max) {
                             max = a1.calculAffinite(a2);
                             indice = j;
@@ -51,6 +51,21 @@ public class Affectation implements Serializable {
                     this.plateforme_Affectation.put(listAdolescents[indice], a1);
                 }
             }
+        }
+        for(Adolescent a : listAdolescents) {
+            System.out.println(a.getPrenom() + " " + a.getNom());
+            if(plateforme_Affectation.containsKey(a)) {
+                System.out.println(plateforme_Affectation.get(a).getPrenom() + " " + plateforme_Affectation.get(a).getNom());
+            }
+            System.out.println();
+        }
+    }
+
+    public Adolescent getAppariement(Adolescent a) {
+        if(this.plateforme_Affectation.containsKey(a)) {
+            return this.plateforme_Affectation.get(a);
+        } else {
+            return null;
         }
     }
 

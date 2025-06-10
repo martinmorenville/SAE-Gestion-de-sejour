@@ -42,17 +42,17 @@
             <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="0">
                 <children>
                     <ImageView fitHeight="60.0" fitWidth="60.0" />
-                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
-                    <Label text="Gender:" />
-                    <Label text="Country:" />
-                    <Label text="Hobbies:" />
-                    <Label text="Birth date:" />
-                    <Label text="Pair gender:" />
-                    <Label text="Guest animal:" />
-                    <Label text="Host has animal:" />
-                    <Label text="Guest food constraint:" />
-                    <Label text="Host food:" />
-                    <Label text="History:" />
+                    <Label fx:id="nomPrenom1" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
+                    <Label fx:id="gender1" text="Gender: " />
+                    <Label fx:id="country1" text="Country: " />
+                    <Label fx:id="hobbies1" text="Hobbies: " />
+                    <Label fx:id="birth_date1" text="Birth date: " />
+                    <Label fx:id="pair_gender1" text="Pair gender: " />
+                    <Label fx:id="guest_animal_allergy1" text="Guest animal allergy: " />
+                    <Label fx:id="host_has_animal1" text="Host has animal: " />
+                    <Label fx:id="guest_food_constraint1" text="Guest food constraint: " />
+                    <Label fx:id="host_food1" text="Host food: " />
+                    <Label fx:id="history1" text="History: " />
                 </children>
             </VBox>
 
@@ -98,17 +98,17 @@
             <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="2">
                 <children>
                     <ImageView fitHeight="60.0" fitWidth="60.0" />
-                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
-                    <Label text="Gender:" />
-                    <Label text="Country:" />
-                    <Label text="Hobbies:" />
-                    <Label text="Birth date:" />
-                    <Label text="Pair gender:" />
-                    <Label text="Guest animal:" />
-                    <Label text="Host has animal:" />
-                    <Label text="Guest food constraint:" />
-                    <Label text="Host food:" />
-                    <Label text="History:" />
+                    <Label fx:id="nomPrenom2" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
+                    <Label fx:id="gender2" text="Gender: " />
+                    <Label fx:id="country2" text="Country: " />
+                    <Label fx:id="hobbies2" text="Hobbies: " />
+                    <Label fx:id="birth_date2" text="Birth date: " />
+                    <Label fx:id="pair_gender2" text="Pair gender: " />
+                    <Label fx:id="guest_animal_allergy2" text="Guest animal allergy: " />
+                    <Label fx:id="host_has_animal2" text="Host has animal: " />
+                    <Label fx:id="guest_food_constraint2" text="Guest food constraint: " />
+                    <Label fx:id="host_food2" text="Host food: " />
+                    <Label fx:id="history2" text="History: " />
                 </children>
             </VBox>
          <rowConstraints>
