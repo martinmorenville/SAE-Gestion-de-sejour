@@ -135,5 +135,5 @@ public class Page1Controller {
             Page2Controller page2Controller = loader.getController();
             page2Controller.setMyObject(selectedObject, this.affectation, this.listAdolescents);
         }
-    }
+    }    
 }
