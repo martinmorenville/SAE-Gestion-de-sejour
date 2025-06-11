@@ -398,26 +398,36 @@ public class Page1Controller {
 
     @FXML
     private void rechercheAdolescent() {
-        String recherche = rechercheAdo.getText().toLowerCase();
+        String recherche = rechercheAdo.getText().toLowerCase().trim();
         if (plateformeSejour == null) return;
 
         String[][] contenufichierCSVFrance = plateformeSejour.getAdolescents();
         ObservableList<ObservableList<String>> lignesFiltre = FXCollections.observableArrayList();
 
         for (String[] row : contenufichierCSVFrance) {
-            String prenom = row[0].toLowerCase();
-            String nom = row[1].toLowerCase();
-            if (prenom.contains(recherche) || nom.contains(recherche)) {
+            String prenom = row[0].toLowerCase().trim();
+            String nom = row[1].toLowerCase().trim();
+
+            String nomPrenom = nom + " " + prenom;
+            String prenomNom = prenom + " " + nom;
+
+            if (
+                prenom.contains(recherche) ||
+                nom.contains(recherche) ||
+                nomPrenom.contains(recherche) ||
+                prenomNom.contains(recherche)
+            ) {
                 lignesFiltre.add(FXCollections.observableArrayList(row));
             }
         }
 
         fichierCSVFrance.getItems().clear();
         fichierCSVItalie.getItems().clear();
-        for(ObservableList<String> ol : lignesFiltre) {
-            if(ol.get(2).equals("FRANCE")) {
+
+        for (ObservableList<String> ol : lignesFiltre) {
+            if (ol.get(2).equalsIgnoreCase("FRANCE")) {
                 fichierCSVFrance.getItems().add(ol);
-            } else if(ol.get(2).equals("ITALIE")) {
+            } else if (ol.get(2).equalsIgnoreCase("ITALIE")) {
                 fichierCSVItalie.getItems().add(ol);
             }
         }
