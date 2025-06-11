@@ -147,8 +147,10 @@ public class Page1Controller {
 
     @FXML
     private void appariementAutomatique() throws IOException {
-        this.affectation = new Affectation();
-        this.affectation.affectationAutomatique(this.listAdolescents);
+        if(this.plateformeSejour != null) {
+            this.affectation = new Affectation();
+            this.affectation.affectationAutomatique(this.listAdolescents);
+        }
     }
 
     @FXML
@@ -173,7 +175,7 @@ public class Page1Controller {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
         ObservableList<ObservableList<String>> selectedObjectItalie = fichierCSVItalie.getSelectionModel().getSelectedItems();
 
-        if(selectedObjectFrance.size() + selectedObjectItalie.size() == 1) {
+        if(selectedObjectFrance.size() + selectedObjectItalie.size() == 1 && this.affectation != null) {
             ObservableList<ObservableList<String>> selectedObject = null;
             if(selectedObjectFrance.size() == 0) {
                 selectedObject = selectedObjectItalie;
@@ -198,7 +200,6 @@ public class Page1Controller {
     private void forcageAppariement() throws IOException {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
         ObservableList<ObservableList<String>> selectedObjectItalie = fichierCSVItalie.getSelectionModel().getSelectedItems();
-        System.out.println("selectedObjectFrance : " + selectedObjectFrance.size() + "\nselectedObjectItalie : " + selectedObjectItalie.size());
         if(selectedObjectFrance.size() + selectedObjectItalie.size() == 2) {
             System.out.println("OK");
             ObservableList<ObservableList<String>> selectedObject = FXCollections.observableArrayList();
