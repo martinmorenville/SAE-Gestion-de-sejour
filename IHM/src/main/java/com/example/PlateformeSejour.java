@@ -25,7 +25,7 @@ public class PlateformeSejour {
 
     static int nbAdo = 0;
     static char separator = '/';
-    static String chemin = "POO/res/donnees.csv";
+    static String chemin = null;
 
     /**
      * Constructeur de plateformeSejour.
@@ -33,11 +33,6 @@ public class PlateformeSejour {
      */
     public PlateformeSejour(String chemin) {
         PlateformeSejour.chemin = chemin;
-        PlateformeSejour.nbAdo = this.calculNombreAdo();
-        this.adolescents = PlateformeSejour.importer();
-    }
-
-    public PlateformeSejour() {
         PlateformeSejour.nbAdo = this.calculNombreAdo();
         this.adolescents = PlateformeSejour.importer();
     }

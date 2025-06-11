@@ -2,7 +2,9 @@ package com.example;
 
 import java.io.IOException;
 
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Slider;
 
 public class Page3Controller {
@@ -14,6 +16,11 @@ public class Page3Controller {
     @FXML private Slider hobbiesSlider;
     @FXML private Slider genderSlider;
     @FXML private Slider pairGenderSlider;
+
+    public PlateformeSejour plateformeSejour = null;
+    public Affectation affectation = null;
+    public ObservableList<String> ligne = null;
+    public Adolescent[] listAdolescents = null;
 
     @FXML
     private void initialize() {
@@ -61,9 +68,17 @@ public class Page3Controller {
         });
     }
 
+    public void setMyObject(Affectation affectation, Adolescent[] listAdolescents, PlateformeSejour plateformeSejour) {
+        this.affectation = affectation;
+        this.listAdolescents = listAdolescents;
+        this.plateformeSejour = plateformeSejour;
+    }
+
     @FXML
     private void onAccueilClicked() throws IOException {
-        App.setRoot("page1");
+        FXMLLoader loader = App.setRoot("page1");
+        Page1Controller page1Controller = loader.getController();
+        page1Controller.setMyObject(this.affectation);
     }
 }
 

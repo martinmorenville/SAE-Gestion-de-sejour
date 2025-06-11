@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 
@@ -16,8 +17,14 @@ public class Page2Controller {
     @FXML
     private Slider birthDateSlider, guestAnimalAllergySlider, guestFoodConstraintSlider, hobbiesSlider, genderSlider;
     
+    public PlateformeSejour plateformeSejour = null;
+    public Affectation affectation = null;
+    public Adolescent[] listAdolescents = null;
 
-    public void setMyObject(ObservableList<String> ligne, Affectation affectation, Adolescent[] listAdolescents) {
+    public void setMyObject(ObservableList<String> ligne, Affectation affectation, Adolescent[] listAdolescents, PlateformeSejour plateformeSejour) {
+        this.affectation = affectation;
+        this.listAdolescents = listAdolescents;
+        this.plateformeSejour = plateformeSejour;
         nomPrenom1.setText(ligne.get(1) + " " + ligne.get(0));
         gender1.setText("Gender: " + ligne.get(9));
         country1.setText("Country: " + ligne.get(2));
@@ -77,11 +84,15 @@ public class Page2Controller {
 
     @FXML
     private void onAccueilClicked() throws IOException {
-        App.setRoot("page1");
+        FXMLLoader loader = App.setRoot("page1");
+        Page1Controller page1Controller = loader.getController();
+        page1Controller.setMyObject(this.affectation);
     }
 
     @FXML
     private void onPreferencesClicked() throws IOException {
-        App.setRoot("page3");
+        FXMLLoader loader = App.setRoot("page3");
+        Page3Controller page3Controller = loader.getController();
+        page3Controller.setMyObject(this.affectation, this.listAdolescents, this.plateformeSejour);
     }
 }

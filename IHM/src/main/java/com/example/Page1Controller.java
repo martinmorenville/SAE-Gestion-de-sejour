@@ -21,10 +21,10 @@ import javafx.scene.control.TextField;
 
 public class Page1Controller {
 
-    public PlateformeSejour plateformeSejour;
-    public Affectation affectation;
-    public ObservableList<String> selection;
-    public Adolescent[] listAdolescents;
+    public PlateformeSejour plateformeSejour = null;
+    public Affectation affectation = null;
+    public ObservableList<String> selection = null;
+    public Adolescent[] listAdolescents = null;
 
     @FXML
     private CheckBox allergieOui, allergieNon, animalOui, animalNon, pairGenreF, pairGenreM, pairGenreOther, genreF, genreM, genreOther;
@@ -62,7 +62,9 @@ public class Page1Controller {
 
     @FXML
     private void onPreferencesClicked() throws IOException {
-        App.setRoot("page3");
+        FXMLLoader loader = App.setRoot("page3");
+        Page3Controller page3Controller = loader.getController();
+        page3Controller.setMyObject(this.affectation, this.listAdolescents, this.plateformeSejour);
     }
 
     @FXML
@@ -144,7 +146,7 @@ public class Page1Controller {
         if (selectedObject.size() == 1) {
             FXMLLoader loader = App.setRoot("page2");
             Page2Controller page2Controller = loader.getController();
-            page2Controller.setMyObject(selectedObject.get(0), this.affectation, this.listAdolescents);
+            page2Controller.setMyObject(selectedObject.get(0), this.affectation, this.listAdolescents, this.plateformeSejour);
         }
     }  
     
@@ -300,5 +302,17 @@ public class Page1Controller {
         
         fichierCSV.getItems().clear();
         fichierCSV.setItems(lignesFiltre);
+    }
+
+    public void setMyObject(Affectation affectation) {
+        this.affectation = affectation;
+        if(PlateformeSejour.chemin != null) {
+            cheminCSV.setText(PlateformeSejour.chemin.substring(8, PlateformeSejour.chemin.length()-4));
+            try {
+                ouvertureCSV();
+            } catch(IOException e) {
+                System.out.println("IOException " + e);
+            }
+        }
     }
 }
