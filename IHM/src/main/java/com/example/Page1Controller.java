@@ -98,29 +98,32 @@ public class Page1Controller {
         }
         fichierCSV.setItems(lignes);
 
-        String forename, name, country, gender;
-        LocalDate date;
-        this.listAdolescents = new Adolescent[fichierCSV.getItems().size()];
-        Map<Critere, String> map;
-        for(int i=0; i<fichierCSV.getItems().size(); i++) {
-            forename = fichierCSV.getItems().get(i).get(0);
-            name = fichierCSV.getItems().get(i).get(1);
-            country = fichierCSV.getItems().get(i).get(2);
-            gender = fichierCSV.getItems().get(i).get(9);
-            date = LocalDate.of(Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(0, 4)),
-                                Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
-                                Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
-            map = new HashMap<Critere, String>();
-            map.put(Critere.BIRTH_DATE, fichierCSV.getItems().get(i).get(3));
-            map.put(Critere.GUEST_ANIMAL_ALLERGY, fichierCSV.getItems().get(i).get(4));
-            map.put(Critere.HOST_HAS_ANIMAL, fichierCSV.getItems().get(i).get(5));
-            map.put(Critere.GUEST_FOOD_CONSTRAINT, fichierCSV.getItems().get(i).get(6));
-            map.put(Critere.HOST_FOOD, fichierCSV.getItems().get(i).get(7));
-            map.put(Critere.HOBBIES, fichierCSV.getItems().get(i).get(8));
-            map.put(Critere.GENDER, fichierCSV.getItems().get(i).get(9));
-            map.put(Critere.PAIR_GENDER, fichierCSV.getItems().get(i).get(10));
-            map.put(Critere.HISTORY, fichierCSV.getItems().get(i).get(11));
-            this.listAdolescents[i] = new Adolescent(forename, name, date, gender, country, map);
+        if(this.listAdolescents == null) {
+            String forename, name, country, gender;
+            LocalDate date;
+            this.listAdolescents = new Adolescent[fichierCSV.getItems().size()];
+            Map<Critere, String> map;
+            System.out.println("nouveau listAdolescent");
+            for(int i=0; i<fichierCSV.getItems().size(); i++) {
+                forename = fichierCSV.getItems().get(i).get(0);
+                name = fichierCSV.getItems().get(i).get(1);
+                country = fichierCSV.getItems().get(i).get(2);
+                gender = fichierCSV.getItems().get(i).get(9);
+                date = LocalDate.of(Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(0, 4)),
+                                    Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
+                                    Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
+                map = new HashMap<Critere, String>();
+                map.put(Critere.BIRTH_DATE, fichierCSV.getItems().get(i).get(3));
+                map.put(Critere.GUEST_ANIMAL_ALLERGY, fichierCSV.getItems().get(i).get(4));
+                map.put(Critere.HOST_HAS_ANIMAL, fichierCSV.getItems().get(i).get(5));
+                map.put(Critere.GUEST_FOOD_CONSTRAINT, fichierCSV.getItems().get(i).get(6));
+                map.put(Critere.HOST_FOOD, fichierCSV.getItems().get(i).get(7));
+                map.put(Critere.HOBBIES, fichierCSV.getItems().get(i).get(8));
+                map.put(Critere.GENDER, fichierCSV.getItems().get(i).get(9));
+                map.put(Critere.PAIR_GENDER, fichierCSV.getItems().get(i).get(10));
+                map.put(Critere.HISTORY, fichierCSV.getItems().get(i).get(11));
+                this.listAdolescents[i] = new Adolescent(forename, name, date, gender, country, map);
+            }
         }
     }
 
@@ -298,11 +301,10 @@ public class Page1Controller {
         this.listAdolescents = listAdolescents;
         cheminCSV.setText(PlateformeSejour.chemin.substring(8, PlateformeSejour.chemin.length()-4));
         try {
-                ouvertureCSV();
+            ouvertureCSV();
         } catch(IOException e) {
             System.out.println("IOException " + e);
         }
-
     }
 
     @FXML

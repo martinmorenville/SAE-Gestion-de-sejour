@@ -74,7 +74,7 @@ public class Page2Controller {
             } else {
                 hobbiesSlider.setMax(Adolescent.creationListeHobbies(a2).size());
             }
-            hobbiesSlider.setValue(hobbiesSlider.getMax() - a1.calculHobbiesCommun(Adolescent.creationListeHobbies(a1), Adolescent.creationListeHobbies(a2)));
+            hobbiesSlider.setValue(a1.calculHobbiesCommun(Adolescent.creationListeHobbies(a1), Adolescent.creationListeHobbies(a2)));
             if(a1.affiniteGenre(a2, importanceCritere) == 0) {
                 genderSlider.setValue(1);
             }
