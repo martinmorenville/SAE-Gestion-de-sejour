@@ -87,6 +87,20 @@ public class Adolescent implements Serializable {
         return this.critere;
     }
 
+    public static Adolescent[] remove(Adolescent[] listAdolescents, int n) {
+        if (listAdolescents == null || listAdolescents.length == 0 || n < 0 || n >= listAdolescents.length) {
+            return listAdolescents;
+        }
+        Adolescent[] nvListAdolescents = new Adolescent[listAdolescents.length - 1];
+        for (int i = 0; i < n; i++) {
+            nvListAdolescents[i] = listAdolescents[i];
+        }
+        for (int i = n + 1; i < listAdolescents.length; i++) {
+            nvListAdolescents[i - 1] = listAdolescents[i];
+        }
+        return nvListAdolescents;
+    }
+
     /**
      * Vérifie la compatibilité avec un autre adolescent.
      * @param a l'autre adolescent
