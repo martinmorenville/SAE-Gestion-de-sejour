@@ -74,7 +74,6 @@ public class Page2Controller {
             } else {
                 hobbiesSlider.setMax(Adolescent.creationListeHobbies(a2).size());
             }
-            System.out.println(a1.calculHobbiesCommun(Adolescent.creationListeHobbies(a1), Adolescent.creationListeHobbies(a2)));
             hobbiesSlider.setValue(hobbiesSlider.getMax() - a1.calculHobbiesCommun(Adolescent.creationListeHobbies(a1), Adolescent.creationListeHobbies(a2)));
             if(a1.affiniteGenre(a2, importanceCritere) == 0) {
                 genderSlider.setValue(1);
@@ -86,7 +85,7 @@ public class Page2Controller {
     private void onAccueilClicked() throws IOException {
         FXMLLoader loader = App.setRoot("page1");
         Page1Controller page1Controller = loader.getController();
-        page1Controller.setMyObject(this.affectation);
+        page1Controller.setMyObject(this.affectation, this.listAdolescents);
     }
 
     @FXML

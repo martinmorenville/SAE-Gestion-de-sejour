@@ -69,9 +69,6 @@ public class Page1Controller {
 
     @FXML
     public void initialize() {
-        if(this.listAdolescents != null) {
-            System.out.println("OK");
-        }
         fichierCSV.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         colFORENAME.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(0)));
         colNAME.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(1)));
@@ -89,7 +86,9 @@ public class Page1Controller {
 
     @FXML
     private void ouvertureCSV() throws IOException {
-        this.plateformeSejour = new PlateformeSejour("IHM/res/" + cheminCSV.getText() + ".csv");
+        if(this.plateformeSejour == null) {
+            this.plateformeSejour = new PlateformeSejour("IHM/res/" + cheminCSV.getText() + ".csv");
+        }
         String[][] contenuFichierCSV = this.plateformeSejour.getAdolescents();
         ObservableList<ObservableList<String>> lignes = FXCollections.observableArrayList();
         fichierCSV.getItems().clear();
@@ -109,8 +108,8 @@ public class Page1Controller {
             country = fichierCSV.getItems().get(i).get(2);
             gender = fichierCSV.getItems().get(i).get(9);
             date = LocalDate.of(Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(0, 4)),
-                                 Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
-                                 Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
+                                Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(5, 7)),
+                                Integer.valueOf(fichierCSV.getItems().get(i).get(3).substring(8, 10)));
             map = new HashMap<Critere, String>();
             map.put(Critere.BIRTH_DATE, fichierCSV.getItems().get(i).get(3));
             map.put(Critere.GUEST_ANIMAL_ALLERGY, fichierCSV.getItems().get(i).get(4));
@@ -127,16 +126,8 @@ public class Page1Controller {
 
     @FXML
     private void appariementAutomatique() throws IOException {
-        affectation = new Affectation();
-        affectation.affectationAutomatique(this.listAdolescents);
-        System.out.println("\n\n\n");
-        for(Adolescent a : this.listAdolescents) {
-            System.out.println(a.getPrenom() + " " + a.getNom());
-            if(affectation.plateforme_Affectation.containsKey(a)) {
-                System.out.println(affectation.plateforme_Affectation.get(a).getPrenom() + " " + affectation.plateforme_Affectation.get(a).getNom());
-            }
-            System.out.println();
-        }
+        this.affectation = new Affectation();
+        this.affectation.affectationAutomatique(this.listAdolescents);
     }
 
     @FXML
@@ -148,16 +139,14 @@ public class Page1Controller {
             Page2Controller page2Controller = loader.getController();
             page2Controller.setMyObject(selectedObject.get(0), this.affectation, this.listAdolescents, this.plateformeSejour);
         }
-    }  
+    }
     
     @FXML
     private void suppressionAppariement() throws IOException {
         ObservableList<ObservableList<String>> selectedObject = fichierCSV.getSelectionModel().getSelectedItems();
-        System.out.println(selectedObject.get(0).get(0) + " / " + selectedObject.get(0).get(1));
 
         if(selectedObject.size() == 1) {
             int i = 0;
-            System.out.println("Adolescent : " + selectedObject.get(0).get(0) + " / " + selectedObject.get(0).get(1));
             while(i<this.listAdolescents.length && !this.listAdolescents[i].equals(selectedObject.get(0).get(0), selectedObject.get(0).get(1))) {
                 i++;
             }
@@ -304,15 +293,15 @@ public class Page1Controller {
         fichierCSV.setItems(lignesFiltre);
     }
 
-    public void setMyObject(Affectation affectation) {
+    public void setMyObject(Affectation affectation, Adolescent[] listAdolescents) {
         this.affectation = affectation;
-        if(PlateformeSejour.chemin != null) {
-            cheminCSV.setText(PlateformeSejour.chemin.substring(8, PlateformeSejour.chemin.length()-4));
-            try {
+        this.listAdolescents = listAdolescents;
+        cheminCSV.setText(PlateformeSejour.chemin.substring(8, PlateformeSejour.chemin.length()-4));
+        try {
                 ouvertureCSV();
-            } catch(IOException e) {
-                System.out.println("IOException " + e);
-            }
+        } catch(IOException e) {
+            System.out.println("IOException " + e);
         }
+
     }
 }

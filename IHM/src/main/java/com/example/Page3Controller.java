@@ -78,7 +78,7 @@ public class Page3Controller {
     private void onAccueilClicked() throws IOException {
         FXMLLoader loader = App.setRoot("page1");
         Page1Controller page1Controller = loader.getController();
-        page1Controller.setMyObject(this.affectation);
+        page1Controller.setMyObject(this.affectation, this.listAdolescents);
     }
 }
 
