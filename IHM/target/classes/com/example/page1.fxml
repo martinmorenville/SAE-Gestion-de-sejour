@@ -95,7 +95,7 @@
                               <CheckBox fx:id="genreOther" text="other" />
                            </children>
                         </HBox>
-                                <Button text="Appliquer"/>
+                                <Button fx:id="appliquerFiltre" onAction="#appliquerFiltre" text="Appliquer"/>
                             </children>
                         </VBox>
                     </content>
