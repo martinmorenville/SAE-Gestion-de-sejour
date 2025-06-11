@@ -34,7 +34,7 @@
             <children>
             <TextField fx:id="cheminCSV" maxWidth="400.0" promptText="Entrer le nom du fichier CSV..." />
             <Button id="importer" onAction="#ouvertureCSV" text="Importer" />
-            <TextField fx:id="cheminCSV1" maxWidth="400.0" promptText="Rechercher un adolescent" />
+            <TextField fx:id="rechercheAdo" onKeyReleased="#rechercheAdolescent" promptText="Recherche d'ado avec nom prénom" />
             <TableView fx:id="fichierCSV" prefHeight="200.0" prefWidth="200.0">
               <columns>
                   <TableColumn fx:id="colFORENAME" prefWidth="75.0" text="FORENAME" />

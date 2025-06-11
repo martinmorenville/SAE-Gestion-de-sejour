@@ -304,4 +304,26 @@ public class Page1Controller {
         }
 
     }
+
+    @FXML
+    private TextField rechercheAdo;
+
+    @FXML
+    private void rechercheAdolescent() {
+        String recherche = rechercheAdo.getText().toLowerCase();
+        if (plateformeSejour == null) return;
+
+        String[][] contenuFichierCSV = plateformeSejour.getAdolescents();
+        ObservableList<ObservableList<String>> lignesFiltrees = FXCollections.observableArrayList();
+
+        for (String[] row : contenuFichierCSV) {
+            String prenom = row[0].toLowerCase();
+            String nom = row[1].toLowerCase();
+            if (prenom.contains(recherche) || nom.contains(recherche)) {
+                lignesFiltrees.add(FXCollections.observableArrayList(row));
+            }
+        }
+
+        fichierCSV.getItems().setAll(lignesFiltrees);
+    }
 }
