@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -33,13 +35,28 @@
             </padding>
 
             <columnConstraints>
-                <ColumnConstraints percentWidth="30" />
-                <ColumnConstraints percentWidth="40" />
-                <ColumnConstraints percentWidth="30" />
+            <ColumnConstraints percentWidth="25.0" prefWidth="100.0" />
+            <ColumnConstraints minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
+                <ColumnConstraints percentWidth="30.0" />
+                <ColumnConstraints percentWidth="30.0" />
+                <ColumnConstraints percentWidth="30.0" />
             </columnConstraints>
+         <VBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
+            <children>
+               <Label text="Liste des Adolescents" />
+               <TableView fx:id="tabAdolescents">
+                 <columns>
+                   <TableColumn fx:id="colFORENAME" text="FORENAME" />
+                   <TableColumn fx:id="colNAME" text="NAME" />
+                    <TableColumn fx:id="colBIRTH_DATE" text="BIRTH_DATE" />
+                    <TableColumn fx:id="colCOUNTRY" text="COUNTRY" />
+                 </columns>
+               </TableView>
+            </children>
+         </VBox>
 
             
-            <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="0">
+            <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="2">
                 <children>
                     <ImageView fitHeight="60.0" fitWidth="60.0" />
                     <Label fx:id="nomPrenom1" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />
@@ -57,33 +74,33 @@
             </VBox>
 
             
-            <VBox spacing="15.0" GridPane.columnIndex="1">
+            <VBox spacing="15.0" GridPane.columnIndex="3">
                 <children>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="BIRTH_DATE" />
-                        <Slider fx:id="birthDateSlider" disable="true" blockIncrement="1.0" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="birthDateSlider" blockIncrement="1.0" disable="true" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="ANIMAL_ALLERGY" />
-                        <Slider fx:id="guestAnimalAllergySlider" disable="true" blockIncrement="1.0" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="guestAnimalAllergySlider" blockIncrement="1.0" disable="true" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="FOOD_CONSTRAINT" />
-                        <Slider fx:id="guestFoodConstraintSlider" disable="true" blockIncrement="1.0" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="guestFoodConstraintSlider" blockIncrement="1.0" disable="true" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="HOBBIES" />
-                        <Slider fx:id="hobbiesSlider" disable="true" blockIncrement="1.0" majorTickUnit="1.0" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="hobbiesSlider" blockIncrement="1.0" disable="true" majorTickUnit="1.0" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                     <HBox spacing="10.0">
                         <Label prefWidth="160" text="GENDER / PAIR_GENDER" />
-                        <Slider fx:id="genderSlider" disable="true" blockIncrement="1.0" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
+                        <Slider fx:id="genderSlider" blockIncrement="1.0" disable="true" max="1.0" maxWidth="300" showTickLabels="true" showTickMarks="true" />
                     </HBox>
                 </children>
             </VBox>
 
             
-            <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="2">
+            <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10;" GridPane.columnIndex="4">
                 <children>
                     <ImageView fitHeight="60.0" fitWidth="60.0" />
                     <Label fx:id="nomPrenom2" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Nom et prénom" />

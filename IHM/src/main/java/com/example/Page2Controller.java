@@ -2,11 +2,18 @@ package com.example;
 
 import java.io.IOException;
 
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.Slider;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
 public class Page2Controller {
 
@@ -16,15 +23,54 @@ public class Page2Controller {
 
     @FXML
     private Slider birthDateSlider, guestAnimalAllergySlider, guestFoodConstraintSlider, hobbiesSlider, genderSlider;
+
+    @FXML
+    private TableView tabAdolescents;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colFORENAME, colNAME, colBIRTH_DATE, colCOUNTRY;
     
     public PlateformeSejour plateformeSejour = null;
     public Affectation affectation = null;
     public Adolescent[] listAdolescents = null;
 
+    @FXML
+    public void initialize() {
+        tabAdolescents.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+        colFORENAME.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(0)));
+        colNAME.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(1)));
+        colCOUNTRY.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(2)));
+        colBIRTH_DATE.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(3)));
+
+        tabAdolescents.getSelectionModel().selectedItemProperty().addListener(
+            new ChangeListener<ObservableList<String>>() {
+                @Override
+                public void changed(ObservableValue<? extends ObservableList<String>> observable, ObservableList<String> oldValue, ObservableList<String> newValue) {
+                    if (newValue != null) {
+                        afficherAdolescentAffectation(newValue);
+                    }
+                }
+            }
+        );
+    }
+    
     public void setMyObject(ObservableList<String> ligne, Affectation affectation, Adolescent[] listAdolescents, PlateformeSejour plateformeSejour) {
         this.affectation = affectation;
         this.listAdolescents = listAdolescents;
         this.plateformeSejour = plateformeSejour;
+        String[][] contenuTabAdolescents = this.plateformeSejour.getAdolescents();
+        ObservableList<ObservableList<String>> lignesTab = FXCollections.observableArrayList();
+        tabAdolescents.getItems().clear();
+        for (String[] row : contenuTabAdolescents) {
+            ObservableList<String> ligneTab = FXCollections.observableArrayList(row);
+            lignesTab.add(ligneTab);
+        }
+        tabAdolescents.setItems(lignesTab);
+
+        afficherAdolescentAffectation(ligne);
+    }
+
+    private void afficherAdolescentAffectation(ObservableList<String> ligne) {
         nomPrenom1.setText(ligne.get(1) + " " + ligne.get(0));
         gender1.setText("Gender: " + ligne.get(9));
         country1.setText("Country: " + ligne.get(2));
@@ -56,6 +102,18 @@ public class Page2Controller {
                 guest_food_constraint2.setText("Guest food constraint: " + a2.getCritere().get(Critere.GUEST_FOOD_CONSTRAINT));
                 host_food2.setText("Host food: " + a2.getCritere().get(Critere.HOST_FOOD));
                 history2.setText("History: " + a2.getCritere().get(Critere.HISTORY));
+            } else {
+                nomPrenom2.setText("Nom et prénom");
+                gender2.setText("Gender: ");
+                country2.setText("Country: ");
+                hobbies2.setText("Hobbies: ");
+                birth_date2.setText("Birth date: ");
+                pair_gender2.setText("Pair gender: ");
+                guest_animal_allergy2.setText("Guest animal allergy: ");
+                host_has_animal2.setText("Host has animal: ");
+                guest_food_constraint2.setText("Guest food constraint: ");
+                host_food2.setText("Host food: ");
+                history2.setText("History: ");
             }
         }
         if(a2 != null) {
@@ -78,6 +136,13 @@ public class Page2Controller {
             if(a1.affiniteGenre(a2, importanceCritere) == 0) {
                 genderSlider.setValue(1);
             }
+        } else {
+            birthDateSlider.setValue(0);
+            guestAnimalAllergySlider.setValue(0);
+            guestFoodConstraintSlider.setValue(0);
+            hobbiesSlider.setMax(1);
+            hobbiesSlider.setValue(0);
+            genderSlider.setValue(0);
         }
     }
 
