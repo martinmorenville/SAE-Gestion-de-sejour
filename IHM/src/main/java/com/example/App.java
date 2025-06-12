@@ -1,11 +1,11 @@
 package com.example;
 
+import java.io.IOException;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 /**
  * JavaFX App
@@ -18,6 +18,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("page1.fxml"));
         scene = new Scene(fxmlLoader.load(), 640, 480);
+        stage.setResizable(true);
         stage.setScene(scene);
         stage.show();
     }
