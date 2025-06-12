@@ -35,9 +35,9 @@ public class Page1Controller {
     @FXML
     private TableView<ObservableList<String>> fichierCSVFrance, fichierCSVItalie;
     @FXML
-    private TableColumn<ObservableList<String>, String> colFORENAME1, colNAME1, colCOUNTRY1, colBIRTH_DATE1, colGUEST_ANIMAL_ALLERGY1, colHOST_HAS_ANIMAL1, colGUEST_FOOD_CONSTRAINT1, colHOST_FOOD1, colHOBBIES1, colGENDER1, colPAIR_GENDER1, colHISTORY1;
+    private TableColumn<ObservableList<String>, String> colFORENAME1, colNAME1, colBIRTH_DATE1;
     @FXML
-    private TableColumn<ObservableList<String>, String> colFORENAME2, colNAME2, colCOUNTRY2, colBIRTH_DATE2, colGUEST_ANIMAL_ALLERGY2, colHOST_HAS_ANIMAL2, colGUEST_FOOD_CONSTRAINT2, colHOST_FOOD2, colHOBBIES2, colGENDER2, colPAIR_GENDER2, colHISTORY2;
+    private TableColumn<ObservableList<String>, String> colFORENAME2, colNAME2, colBIRTH_DATE2;
 
 
     @FXML
@@ -52,30 +52,12 @@ public class Page1Controller {
         fichierCSVFrance.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         colFORENAME1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(0)));
         colNAME1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(1)));
-        colCOUNTRY1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(2)));
         colBIRTH_DATE1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(3)));
-        colGUEST_ANIMAL_ALLERGY1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(4)));
-        colHOST_HAS_ANIMAL1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(5)));
-        colGUEST_FOOD_CONSTRAINT1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(6)));
-        colHOST_FOOD1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(7)));
-        colHOBBIES1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(8)));
-        colGENDER1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(9)));
-        colPAIR_GENDER1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(10)));
-        colHISTORY1.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(11)));
         
         fichierCSVItalie.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         colFORENAME2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(0)));
         colNAME2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(1)));
-        colCOUNTRY2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(2)));
         colBIRTH_DATE2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(3)));
-        colGUEST_ANIMAL_ALLERGY2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(4)));
-        colHOST_HAS_ANIMAL2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(5)));
-        colGUEST_FOOD_CONSTRAINT2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(6)));
-        colHOST_FOOD2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(7)));
-        colHOBBIES2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(8)));
-        colGENDER2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(9)));
-        colPAIR_GENDER2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(10)));
-        colHISTORY2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(11)));
     }
 
     @FXML

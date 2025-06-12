@@ -35,25 +35,16 @@
             <TextField fx:id="cheminCSV" maxWidth="400.0" promptText="Entrer le nom du fichier CSV..." />
             <Button id="importer" onAction="#ouvertureCSV" text="Importer" />
             <TextField fx:id="rechercheAdo" onKeyReleased="#rechercheAdolescent" promptText="Recherche d'ado avec nom prénom" />
-            <HBox alignment="CENTER" prefHeight="164.0" prefWidth="660.0" spacing="5.0">
+            <HBox alignment="CENTER" prefHeight="300.0" prefWidth="660.0" spacing="20.0">
                <children>
                   <VBox alignment="CENTER">
                      <children>
                         <Label prefHeight="17.0" prefWidth="47.0" text="FRANCE" />
                         <TableView fx:id="fichierCSVFrance">
                           <columns>
-                              <TableColumn fx:id="colFORENAME1" prefWidth="75.0" text="FORENAME" />
-                              <TableColumn fx:id="colNAME1" prefWidth="75.0" text="NAME" />
-                              <TableColumn fx:id="colCOUNTRY1" prefWidth="75.0" text="COUNTRY" />
-                              <TableColumn fx:id="colBIRTH_DATE1" prefWidth="75.0" text="BIRTH_DATE" />
-                              <TableColumn fx:id="colGUEST_ANIMAL_ALLERGY1" prefWidth="75.0" text="GUEST_ANIMAL_ALLERGY" />
-                              <TableColumn fx:id="colHOST_HAS_ANIMAL1" prefWidth="75.0" text="HOST_HAS_ANIMAL" />
-                              <TableColumn fx:id="colGUEST_FOOD_CONSTRAINT1" prefWidth="75.0" text="GUEST_FOOD_CONSTRAINT" />
-                              <TableColumn fx:id="colHOST_FOOD1" prefWidth="75.0" text="HOST_FOOD" />
-                              <TableColumn fx:id="colHOBBIES1" prefWidth="75.0" text="HOBBIES" />
-                              <TableColumn fx:id="colGENDER1" prefWidth="75.0" text="GENDER" />
-                              <TableColumn fx:id="colPAIR_GENDER1" prefWidth="75.0" text="PAIR_GENDER" />
-                              <TableColumn fx:id="colHISTORY1" prefWidth="75.0" text="HISTORY" />
+                              <TableColumn fx:id="colFORENAME1" prefWidth="150.0" text="FORENAME" />
+                              <TableColumn fx:id="colNAME1" prefWidth="150.0" text="NAME" />
+                              <TableColumn fx:id="colBIRTH_DATE1" prefWidth="150.0" text="BIRTH_DATE" />
                           </columns>
                         </TableView>
                      </children>
@@ -63,18 +54,9 @@
                         <Label prefHeight="17.0" prefWidth="35.0" text="ITALIE" />
                         <TableView fx:id="fichierCSVItalie">
                           <columns>
-                              <TableColumn fx:id="colFORENAME2" prefWidth="75.0" text="FORENAME" />
-                              <TableColumn fx:id="colNAME2" prefWidth="75.0" text="NAME" />
-                              <TableColumn fx:id="colCOUNTRY2" prefWidth="75.0" text="COUNTRY" />
-                              <TableColumn fx:id="colBIRTH_DATE2" prefWidth="75.0" text="BIRTH_DATE" />
-                              <TableColumn fx:id="colGUEST_ANIMAL_ALLERGY2" prefWidth="75.0" text="GUEST_ANIMAL_ALLERGY" />
-                              <TableColumn fx:id="colHOST_HAS_ANIMAL2" prefWidth="75.0" text="HOST_HAS_ANIMAL" />
-                              <TableColumn fx:id="colGUEST_FOOD_CONSTRAINT2" prefWidth="75.0" text="GUEST_FOOD_CONSTRAINT" />
-                              <TableColumn fx:id="colHOST_FOOD2" prefWidth="75.0" text="HOST_FOOD" />
-                              <TableColumn fx:id="colHOBBIES2" prefWidth="75.0" text="HOBBIES" />
-                              <TableColumn fx:id="colGENDER2" prefWidth="75.0" text="GENDER" />
-                              <TableColumn fx:id="colPAIR_GENDER2" prefWidth="75.0" text="PAIR_GENDER" />
-                              <TableColumn fx:id="colHISTORY2" prefWidth="75.0" text="HISTORY" />
+                              <TableColumn fx:id="colFORENAME2" prefWidth="150.0" text="FORENAME" />
+                              <TableColumn fx:id="colNAME2" prefWidth="150.0" text="NAME" />
+                              <TableColumn fx:id="colBIRTH_DATE2" prefWidth="150.0" text="BIRTH_DATE" />
                           </columns>
                         </TableView>
                      </children>
