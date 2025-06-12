@@ -83,7 +83,6 @@ public class Page1Controller {
             LocalDate date;
             this.listAdolescents = new Adolescent[fichierCSVFrance.getItems().size() + fichierCSVItalie.getItems().size()];
             Map<Critere, String> map;
-            System.out.println("nouveau listAdolescent");
             for(int i=0; i<fichierCSVFrance.getItems().size(); i++) {
                 forename = fichierCSVFrance.getItems().get(i).get(0);
                 name = fichierCSVFrance.getItems().get(i).get(1);
@@ -183,7 +182,6 @@ public class Page1Controller {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
         ObservableList<ObservableList<String>> selectedObjectItalie = fichierCSVItalie.getSelectionModel().getSelectedItems();
         if(selectedObjectFrance.size() + selectedObjectItalie.size() == 2) {
-            System.out.println("OK");
             ObservableList<ObservableList<String>> selectedObject = FXCollections.observableArrayList();
             for(ObservableList<String> ol : selectedObjectFrance) {
                 selectedObject.add(ol);
@@ -192,13 +190,11 @@ public class Page1Controller {
                 selectedObject.add(ol);
             }
             int i = 0;
-            System.out.println(selectedObject.get(0).get(0) + " " + selectedObject.get(0).get(1));
             while(i<this.listAdolescents.length && !this.listAdolescents[i].equals(selectedObject.get(0).get(0), selectedObject.get(0).get(1))) {
                 i++;
             }
             Adolescent a1 = this.listAdolescents[i];
             i = 0;
-            System.out.println(selectedObject.get(1).get(0) + " " + selectedObject.get(1).get(1));
             while(i<this.listAdolescents.length && !this.listAdolescents[i].equals(selectedObject.get(1).get(0), selectedObject.get(1).get(1))) {
                 i++;
             }
@@ -241,13 +237,7 @@ public class Page1Controller {
                 n++;
             }
             Adolescent a1 = listAdolescents[n];
-            System.out.println(a1.getPrenom() + " " + a1.getNom());
             this.listAdolescents = Adolescent.remove(this.listAdolescents, n);
-            for(Adolescent a : listAdolescents) {
-                if(a.equals("Chloé", "MOREAU")) {
-                    System.out.println("Chloé MOREAU existe encore");
-                }
-            }
             if(this.affectation != null) {
                 Adolescent a2 = this.affectation.getAppariement(a1);
                 if(a2 != null) {

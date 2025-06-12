@@ -103,7 +103,7 @@ public class Page2Controller {
                 host_food2.setText("Host food: " + a2.getCritere().get(Critere.HOST_FOOD));
                 history2.setText("History: " + a2.getCritere().get(Critere.HISTORY));
             } else {
-                nomPrenom2.setText("Nom et prénom");
+                nomPrenom2.setText("Pas d'appariement");
                 gender2.setText("Gender: ");
                 country2.setText("Country: ");
                 hobbies2.setText("Hobbies: ");
