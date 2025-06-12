@@ -367,7 +367,7 @@ public class Page1Controller {
     public void setMyObject(Affectation affectation, Adolescent[] listAdolescents) {
         this.affectation = affectation;
         this.listAdolescents = listAdolescents;
-        if(this.plateformeSejour != null) {
+        if(PlateformeSejour.chemin != null) {
             cheminCSV.setText(PlateformeSejour.chemin.substring(8, PlateformeSejour.chemin.length()-4));
             try {
                 ouvertureCSV();
