@@ -18,7 +18,7 @@
             <children>
                 <Label style="-fx-font-size: 14px;" text="Fonctionnalité :" textFill="white" />
                 <Button fx:id="accueilButton" onAction="#onAccueilClicked"
-                        style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Accueil" />
+                        style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Retour à l'accueil" />
                 <Button fx:id="preferencesButton" onAction="#onPreferencesClicked"
                         style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Préférences" />
             </children>

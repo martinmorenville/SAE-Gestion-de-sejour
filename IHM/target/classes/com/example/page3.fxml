@@ -17,7 +17,7 @@
         <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #2C3E50; -fx-padding: 15;">
             <children>
                 <Label style="-fx-font-size: 14px;" text="Fonctionnalité :" textFill="white" />
-                <Button fx:id="accueilButton" onAction="#onAccueilClicked" style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Accueil" />
+                <Button fx:id="accueilButton" onAction="#onAccueilClicked" style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Retour à l'accueil" />
             </children>
         </HBox>
     </top>
