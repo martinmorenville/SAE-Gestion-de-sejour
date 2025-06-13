@@ -11,8 +11,10 @@ import java.util.ArrayList;
 import java.util.Map;
 
     /**
-     * Représente un adolescent avec ses informations personnelles et critères de compatibilité.
-     * Permet d'évaluer la compatibilité entre deux adolescents selon divers critères.
+     * Représente un adolescent avec ses informations personnelles et ses critères de compatibilité.
+     * Permet d'évaluer la compatibilité entre deux adolescents à l'aide d'un score d'affinité.
+     * Les adolescents peuvent également être sérialisés et désérialisés pour la persistance des données.
+     *
      * @version 1.0
      * @since 2025
      */
@@ -51,30 +53,50 @@ public class Adolescent implements Serializable {
         }
     }
 
-    //renvoie le Prenom.
+    /**
+     * Retourne le prénom.
+     * @return Le prénom.
+     */
     public String getPrenom() {
         return this.prenom;
     }
 
-    //renvoie le Nom.
+    /**
+     * Retourne le nom.
+     * @return Le nom.
+     */
     public String getNom() {
         return this.nom;
     }
 
-    //renvoie le Pays.
+    /**
+     * Retourne le pays d'origine.
+     * @return Le pays.
+     */
     public String getPays() {
         return this.pays;
     }
 
-    //Calcule l'âge en mois.
+    /**
+     * Calcule l'âge de l'adolescent en mois.
+     * @return L'âge en mois.
+     */
     public long getAge() {
         return this.dateNaissance.until(LocalDate.now()).toTotalMonths();
     }
 
+    /**
+     * Retourne la date de naissance.
+     * @return La date de naissance.
+     */
     public LocalDate getDateNaissance() {
         return this.dateNaissance;
     }
 
+    /**
+     * Retourne le genre de l'adolescent.
+     * @return Le genre.
+     */
     public String getGenre() {
         return this.genre;
     }
@@ -87,6 +109,13 @@ public class Adolescent implements Serializable {
         return this.critere;
     }
 
+    /**
+     * Supprime un adolescent de la liste donnée à l'index spécifié.
+     * 
+     * @param listAdolescents Le tableau d'adolescents.
+     * @param n               L'index à supprimer.
+     * @return Le nouveau tableau sans l'adolescent supprimé.
+     */
     public static Adolescent[] remove(Adolescent[] listAdolescents, int n) {
         if (listAdolescents == null || listAdolescents.length == 0 || n < 0 || n >= listAdolescents.length) {
             return listAdolescents;
@@ -147,6 +176,14 @@ public class Adolescent implements Serializable {
         return scoreAffinite;
     }
 
+    /**
+     * Évalue l'affinité entre deux adolescents selon leur différence d'âge.
+     * Si la différence d'âge est strictement supérieure à 18 mois, une pénalité est appliquée.
+     *
+     * @param a L'autre adolescent à comparer.
+     * @param importanceCritere Tableau des poids pour chaque critère.
+     * @return Pénalité appliquée au score d'affinité si différence d'âge trop importante.
+     */
     public int affiniteAge(Adolescent a, int[] importanceCritere) {
         if (this.getAge() - a.getAge() > 18 || this.getAge() - a.getAge() < -18) {
             return importanceCritere[0];
@@ -155,6 +192,14 @@ public class Adolescent implements Serializable {
         }
     }
 
+    /**
+     * Évalue l'affinité selon l'allergie aux animaux de l'adolescent invité
+     * et la présence d'animaux chez l'hôte.
+     *
+     * @param a L'autre adolescent (l'hôte) à comparer.
+     * @param importanceCritere Tableau des poids pour chaque critère.
+     * @return Pénalité appliquée au score d'affinité si allergie et animaux présents.
+     */
     public int affiniteAllergie(Adolescent a, int[] importanceCritere) {
         if ("oui".equals(this.critere.get(Critere.GUEST_ANIMAL_ALLERGY))) {
             if ("oui".equals(a.critere.get(Critere.HOST_HAS_ANIMAL))) {
@@ -164,6 +209,14 @@ public class Adolescent implements Serializable {
         return 0;
     }
 
+    /**
+     * Évalue l'affinité entre les préférences alimentaires de l'invité
+     * et les habitudes de l'hôte.
+     *
+     * @param a L'autre adolescent (l'hôte) à comparer.
+     * @param importanceCritere Tableau des poids pour chaque critère.
+     * @return Pénalité appliquée si les préférences ne correspondent pas.
+     */
     public int affinitePreferenceAlimentaire(Adolescent a, int[] importanceCritere) {
         if (this.critere.get(Critere.GUEST_FOOD_CONSTRAINT) != null && a.critere.get(Critere.HOST_FOOD) != null) {
             if (!this.critere.get(Critere.GUEST_FOOD_CONSTRAINT).equals(a.critere.get(Critere.HOST_FOOD))) {
@@ -173,6 +226,15 @@ public class Adolescent implements Serializable {
         return 0;
     }
 
+    /**
+     * Évalue l'affinité basée sur les hobbies partagés.
+     * Aucune affinité peut entraîner une forte pénalité, surtout si le pays est la France.
+     *
+     * @param a L'autre adolescent à comparer.
+     * @param importanceCritere Tableau des poids pour chaque critère.
+     * @param nbHobbiesCommun Nombre de hobbies en commun entre les deux adolescents.
+     * @return Pénalité appliquée selon le nombre de loisirs partagés.
+     */
     public int affiniteHobbies(Adolescent a, int[] importanceCritere, int nbHobbiesCommun) {
         if (nbHobbiesCommun == 0) {
             if ("France".equals(this.pays)) {
@@ -186,6 +248,14 @@ public class Adolescent implements Serializable {
         return 0;
     }
 
+    /**
+     * Évalue l'affinité entre les genres souhaités et réels des deux adolescents.
+     * Compare le genre souhaité pour un pair avec le genre réel de l'autre adolescent et inversement.
+     *
+     * @param a L'autre adolescent à comparer.
+     * @param importanceCritere Tableau des poids pour chaque critère.
+     * @return Pénalité appliquée selon la compatibilité des genres souhaités et réels.
+     */
     public int affiniteGenre(Adolescent a, int[] importanceCritere) {
         int retour = 0;
         if (!this.critere.getOrDefault(Critere.PAIR_GENDER, "").equals(a.critere.getOrDefault(Critere.GENDER, ""))) {
@@ -197,6 +267,14 @@ public class Adolescent implements Serializable {
         return retour;
     }
 
+    /**
+     * Calcule le nombre de hobbies en commun entre deux listes.
+     * L'égalité est déterminée sans tenir compte de la casse.
+     *
+     * @param tabHobbies1 Liste de hobbies du premier adolescent.
+     * @param tabHobbies2 Liste de hobbies du second adolescent.
+     * @return Le nombre de hobbies communs.
+     */
     public int calculHobbiesCommun(ArrayList<String> tabHobbies1, ArrayList<String> tabHobbies2) {
         int nbHobbiesCommun = 0;
         for (String h1 : tabHobbies1) {
@@ -209,6 +287,12 @@ public class Adolescent implements Serializable {
         return nbHobbiesCommun;
     }
 
+    /**
+     * Crée une liste des hobbies à partir des critères de l’adolescent.
+     *
+     * @param a L’adolescent.
+     * @return Une liste de hobbies.
+     */
     public static ArrayList<String> creationListeHobbies(Adolescent a) {
         ArrayList<String> tabHobbies = new ArrayList<>();
         int debut = 0;
@@ -242,7 +326,6 @@ public class Adolescent implements Serializable {
      * @param critereMap Une carte contenant les critères à valider.
      * @throws CritereInvalideException Si l'un des critères est invalide.
      */
-
     public static void controleCritere(Map<Critere, String> critereMap) throws CritereInvalideException {
         if(critereMap == null) {
             throw new CritereInvalideException("Critere invalide : critere null");
@@ -301,6 +384,13 @@ public class Adolescent implements Serializable {
         }
     }
 
+    /**
+     * Compare l'adolescent courant avec un autre à partir de leur prénom et nom.
+     *
+     * @param prenom Le prénom à comparer.
+     * @param nom    Le nom à comparer.
+     * @return true si les deux correspondent.
+     */
     public boolean equals(String prenom, String nom) {
         if(this.getPrenom() != null && this.getNom() != null && prenom != null && nom != null) {
             return (this.getPrenom().equals(prenom) && this.getNom().equals(nom));
@@ -313,7 +403,7 @@ public class Adolescent implements Serializable {
      * Le fichier est nommé d'après le prénom et le nom de l'adolescent.
      */
     public void serialisation() {
-        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/"+this.prenom+" "+this.nom+".java")))) {
+        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/"+this.prenom+" "+this.nom+".ser")))) {
             oos.writeObject(this);
         } catch(Exception e) {e.printStackTrace();}
     }

@@ -15,8 +15,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Classe représentant une plateforme de séjour
- * Permet l’ajout et la suppression d’adolescents.
+ * Classe représentant une plateforme de séjour permettant de gérer une base d'adolescents.
+ * Elle permet l'ajout, la suppression, l'import/export et la sérialisation d'adolescents.
+ *
  * @version 1.0
  * @since 2025
  */
@@ -28,8 +29,9 @@ public class PlateformeSejour {
     static String chemin = null;
 
     /**
-     * Constructeur de plateformeSejour.
-     * @param adolescents Liste des adolescents
+     * Constructeur de la classe PlateformeSejour.
+     *
+     * @param chemin Le chemin vers le fichier CSV contenant les adolescents à importer.
      */
     public PlateformeSejour(String chemin) {
         PlateformeSejour.chemin = chemin;
@@ -39,8 +41,9 @@ public class PlateformeSejour {
 
     /**
      * Ajoute un adolescent à la plateforme.
-     * @param a Adolescent à ajouter
-     * @return true si l’ajout a réussi
+     *
+     * @param a L'adolescent à ajouter.
+     * @return true si l'ajout a réussi.
      */
     public boolean addAdolescent(Adolescent a) {
         this.addNullLine();
@@ -61,9 +64,10 @@ public class PlateformeSejour {
     }
 
     /**
-     * Ajoute plusieurs adolescents à la plateforme.
-     * @param adolescents Liste d’adolescents à ajouter
-     * @return true si tous les ajouts ont réussi
+     * Ajoute une liste d'adolescents à la plateforme.
+     *
+     * @param adolescents Liste d'adolescents à ajouter.
+     * @return true si tous les ajouts ont réussi.
      */
     public boolean addAdolescent(ArrayList<Adolescent> adolescents) {
         for(Adolescent a : adolescents) {
@@ -73,9 +77,10 @@ public class PlateformeSejour {
     }
 
     /**
-     * Supprime un adolescent de la plateforme.
-     * @param a Adolescent à supprimer
-     * @return true si la suppression a réussi
+     * Supprime un adolescent spécifique de la plateforme.
+     *
+     * @param a L'adolescent à supprimer.
+     * @return true si la suppression a réussi.
      */
     public boolean removeAdolescent(Adolescent a) {
         int i=0;
@@ -85,14 +90,20 @@ public class PlateformeSejour {
         return this.removeLine(i);
     }
 
+    /**
+     * Renvoie le tableau des adolescents actuellement présents dans la plateforme.
+     *
+     * @return Un tableau 2D représentant les adolescents.
+     */
     public String[][] getAdolescents() {
         return this.adolescents;
     }
 
     /**
-     * Supprime un adolescent à un index donné.
-     * @param i Index de l’adolescent à supprimer
-     * @return L’adolescent supprimé
+     * Supprime un adolescent par son index dans le tableau.
+     *
+     * @param i L'index de l'adolescent à supprimer.
+     * @return Les données de l'adolescent supprimé.
      */
     public String[] removeAdolescent(int i) {
         String[] tmp = this.adolescents[i];
@@ -100,6 +111,12 @@ public class PlateformeSejour {
         return tmp;
     }
 
+    /**
+     * Supprime une ligne dans le tableau d’adolescents.
+     *
+     * @param line L’index de la ligne à supprimer.
+     * @return true si la suppression a réussi.
+     */
     public boolean removeLine(int line) {
         String[][] tmp = new String[this.adolescents.length-1][this.adolescents[0].length];
         for(int i=0; i<line; i++) {
@@ -113,9 +130,10 @@ public class PlateformeSejour {
     }
 
     /**
-     * Supprime une liste d’adolescents.
-     * @param adolescents Liste à supprimer
-     * @return true si la suppression a réussi
+     * Supprime une liste d’adolescents de la plateforme.
+     *
+     * @param adolescents La liste d’adolescents à supprimer.
+     * @return true si la suppression a réussi.
      */
     public boolean removeAdolescent(ArrayList<Adolescent> adolescents) {
         for(Adolescent a : adolescents) {
@@ -124,10 +142,10 @@ public class PlateformeSejour {
         return true;
     }
 
-        /**
-     * Compte le nombre d'adolescents dans un fichier CSV.
+    /**
+     * Calcule le nombre d’adolescents dans le fichier d’import.
      *
-     * @return Le nombre d'adolescents trouvés dans le fichier.
+     * @return Le nombre d’adolescents.
      */
     public int calculNombreAdo() {
         int compteur = 0;
@@ -144,55 +162,21 @@ public class PlateformeSejour {
         return compteur;
     }
 
-        /**
-     * Importe les données des adolescents depuis un fichier CSV.
+    /**
+     * Importe les adolescents depuis le fichier défini par {@code chemin}.
      *
-     * @return Un tableau 2D contenant les données des adolescents ou {@code null} en cas d'erreur.
+     * @return Un tableau 2D des adolescents, ou null en cas d’erreur.
      */
     public static String[][] importer() {
-        try(BufferedReader br = new BufferedReader(new FileReader(new File(chemin)))) {
-            String[][] tab = new String[PlateformeSejour.nbAdo][12];
-            String line;
-            br.readLine();  // Ignore la première ligne (en-tête).
-            int k = 0;
-            Map critereMap;
-            Critere[] critereValues = Critere.values();
-            while(br.ready()) { 
-                line = br.readLine();
-                int j = 0;
-                tab[k][j] = "";
-                critereMap = new HashMap<Critere, String>();
-                for(int i=0; i<line.length(); i++) {
-                    if(line.charAt(i) != PlateformeSejour.separator) {
-                        tab[k][j] = "" + tab[k][j] + line.charAt(i);
-                    } else {
-                        if(j>=3) {
-                            critereMap.put(critereValues[j-3], tab[k][j]);
-                        }
-                        j++;
-                        tab[k][j] = "";
-                    }
-                }
-                critereMap.put(critereValues[j-3], tab[k][j]);
-                try {
-                    Adolescent.controleCritere(critereMap);
-                } catch(CritereInvalideException e) {
-                    System.out.println("CritereInvalideException " + e);
-                    tab[k] = new String[12];
-                    k--;
-                    PlateformeSejour.nbAdo--;
-                    tab = PlateformeSejour.retirerLigne(tab);
-                }
-                k++;
-            }
-            return tab;
-        } catch(IOException e) {
-            System.err.println("IO failure");
-            e.printStackTrace();
-        }
-        return null;
+        return importer(PlateformeSejour.chemin);
     }
 
+    /**
+     * Importe les adolescents depuis un fichier donné.
+     *
+     * @param chemin Le chemin du fichier à importer.
+     * @return Un tableau 2D des adolescents, ou null en cas d’erreur.
+     */
     public static String[][] importer(String chemin) {
         try(BufferedReader br = new BufferedReader(new FileReader(new File(chemin)))) {
             String[][] tab = new String[PlateformeSejour.nbAdo][12];
@@ -238,9 +222,9 @@ public class PlateformeSejour {
     }
 
 
-        /**
-     * Exporte les données des adolescents dans un fichier CSV.
-     * Le fichier est situé dans le répertoire "POO/res/" et est nommé "donnees.csv".
+    /**
+     * Exporte les données des adolescents vers un fichier CSV.
+     * Le fichier est situé dans "POO/res/donneesExporter.csv".
      */
     public void exporter() {
         File f = new File("POO/res/donneesExporter.csv");
@@ -261,15 +245,21 @@ public class PlateformeSejour {
         }
     }
 
-        /**
-     * Sérialise l'objet courant (instance de PlateformeSejour) dans un fichier.
-     * Le fichier de sortie est situé dans le répertoire "../res/Object/" et est nommé "PlateformeSejour.java".
+    /**
+     * Sérialise l’objet {@code PlateformeSejour} dans un fichier.
+     * Le fichier est situé dans "../res/Object/PlateformeSejour.ser".
      */
     public void serialisation() {
-        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/PlateformeSejour.java")))) {
+        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("../res/Object/PlateformeSejour.ser")))) {
             oos.writeObject(this);
         } catch(Exception e) {e.printStackTrace();}
     }
+
+    /**
+     * Désérialise une instance de {@code PlateformeSejour} depuis le fichier par défaut.
+     *
+     * @return L’instance désérialisée ou null en cas d’erreur.
+     */
     public static PlateformeSejour deserialisation() {
         try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("../res/Object/PlateformeSejour.java")))) {
             PlateformeSejour tmp = (PlateformeSejour)ois.readObject();
@@ -280,8 +270,7 @@ public class PlateformeSejour {
 
 
     /**
-     * Ajoute une ligne vide (null) à la matrice des adolescents.
-     * Étend la taille de la matrice pour accueillir la nouvelle ligne.
+     * Ajoute une ligne vide (null) à la matrice d’adolescents.
      */
     public void addNullLine() {
         String[][] tmp = new String[this.adolescents.length+1][this.adolescents[0].length];
@@ -293,9 +282,10 @@ public class PlateformeSejour {
 
 
     /**
-     * 
-     * @param tab
-     * @return newTab un tableau équivalent à tab mais avec 1 ligne en moins.
+     * Retire une ligne du tableau (utile lors de l'import).
+     *
+     * @param tab Le tableau source.
+     * @return Un nouveau tableau sans la ligne invalide.
      */
     private static String[][] retirerLigne(String[][] tab) {
         String[][] newTab = new String[nbAdo][12];

@@ -19,19 +19,33 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+/**
+ * Contrôleur JavaFX de la page principale (Page1) de l'application.
+ * Cette classe permet de charger, filtrer, apparier et gérer les adolescents depuis un fichier CSV.
+ * Elle gère également les interactions utilisateur sur la table des adolescents français et italiens.
+ * 
+ * @version 1.0
+ * @since 2025
+ */
 public class Page1Controller {
 
+    /** Données de la plateforme (liste complète des adolescents) */
     public PlateformeSejour plateformeSejour = null;
+
+    /** Gestionnaire des appariements entre adolescents */
     public Affectation affectation = null;
-    public ObservableList<String> selection = null;
+
+    /** Liste des adolescents extraits du fichier CSV */
     public Adolescent[] listAdolescents = null;
 
+    // Filtres
     @FXML
     private CheckBox allergieOui, allergieNon, animalOui, animalNon, pairGenreF, pairGenreM, pairGenreOther, genreF, genreM, genreOther;
 
     @FXML
     private TextField cheminCSV;
 
+    // Tables et colonnes pour afficher les adolescents
     @FXML
     private TableView<ObservableList<String>> fichierCSVFrance, fichierCSVItalie;
     @FXML
@@ -40,6 +54,10 @@ public class Page1Controller {
     private TableColumn<ObservableList<String>, String> colFORENAME2, colNAME2, colBIRTH_DATE2;
 
 
+    /**
+     * Redirige l'utilisateur vers la page des préférences (Page3).
+     * @throws IOException si la navigation échoue.
+     */
     @FXML
     private void onPreferencesClicked() throws IOException {
         FXMLLoader loader = App.setRoot("page3");
@@ -47,6 +65,10 @@ public class Page1Controller {
         page3Controller.setMyObject(this.affectation, this.listAdolescents, this.plateformeSejour);
     }
 
+    /**
+     * Méthode appelée lors de l'initialisation du contrôleur.
+     * Initialise les colonnes et les modes de sélection des tables.
+     */
     @FXML
     public void initialize() {
         fichierCSVFrance.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
@@ -60,6 +82,11 @@ public class Page1Controller {
         colBIRTH_DATE2.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().get(3)));
     }
 
+    /**
+     * Ouvre le fichier CSV indiqué dans le champ cheminCSV et remplit les tables.
+     * Initialise les objets Adolescent à partir du contenu.
+     * @throws IOException en cas de lecture échouée du fichier.
+     */
     @FXML
     private void ouvertureCSV() throws IOException {
         this.plateformeSejour = new PlateformeSejour("IHM/res/" + cheminCSV.getText() + ".csv");
@@ -126,6 +153,10 @@ public class Page1Controller {
         }
     }
 
+    /**
+     * Lance l’appariement automatique entre adolescents.
+     * @throws IOException en cas d’erreur durant le processus.
+     */
     @FXML
     private void appariementAutomatique() throws IOException {
         if(this.plateformeSejour != null) {
@@ -134,6 +165,11 @@ public class Page1Controller {
         }
     }
 
+    /**
+     * Recherche les appariements possibles pour un adolescent sélectionné.
+     * Redirige vers la page de suggestion d’appariement (Page2).
+     * @throws IOException si la navigation échoue.
+     */
     @FXML
     private void rechercheAppariement() throws IOException {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
@@ -151,6 +187,10 @@ public class Page1Controller {
         }
     }
     
+    /**
+     * Supprime un appariement existant pour l’adolescent sélectionné.
+     * @throws IOException en cas d’erreur.
+     */
     @FXML
     private void suppressionAppariement() throws IOException {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
@@ -177,6 +217,10 @@ public class Page1Controller {
         }
     }
 
+    /**
+     * Forçage manuel d’un appariement entre deux adolescents sélectionnés.
+     * @throws IOException en cas d’erreur.
+     */
     @FXML
     private void forcageAppariement() throws IOException {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
@@ -218,6 +262,10 @@ public class Page1Controller {
         }
     }
 
+    /**
+     * Supprime l’adolescent sélectionné et met à jour le fichier CSV.
+     * @throws IOException en cas d’échec de suppression ou d’écriture du fichier.
+     */
     @FXML
     private void suppressionAdolescent() throws IOException {
         ObservableList<ObservableList<String>> selectedObjectFrance = fichierCSVFrance.getSelectionModel().getSelectedItems();
@@ -276,6 +324,10 @@ public class Page1Controller {
         }
     }
 
+    /**
+     * Applique les filtres sélectionnés (genre, allergies, animaux) et met à jour les tables.
+     * @throws IOException si une erreur survient.
+     */
     @FXML
     private void appliquerFiltre() throws IOException {
         String[][] contenufichierCSV = this.plateformeSejour.getAdolescents();
@@ -291,7 +343,6 @@ public class Page1Controller {
         for (ObservableList<String> ligne : lignes) {
             aAjouter = true;
 
-            // --- FILTRE ALLERGIE ---
             if (allergieOui.isSelected() || allergieNon.isSelected()) {
                 String valeur = ligne.get(4);
                 boolean allergieOK = false;
@@ -302,7 +353,6 @@ public class Page1Controller {
                 if (!allergieOK) aAjouter = false;
             }
 
-            // --- FILTRE ANIMAL ---
             if (animalOui.isSelected() || animalNon.isSelected()) {
                 String valeur = ligne.get(5);
                 boolean animalOK = false;
@@ -313,7 +363,6 @@ public class Page1Controller {
                 if (!animalOK) aAjouter = false;
             }
 
-            // --- FILTRE GENRE ---
             if (genreF.isSelected() || genreM.isSelected() || genreOther.isSelected()) {
                 String valeur = ligne.get(9);
                 boolean genreOK = false;
@@ -325,7 +374,6 @@ public class Page1Controller {
                 if (!genreOK) aAjouter = false;
             }
 
-            // --- FILTRE PAIR GENRE ---
             if (pairGenreF.isSelected() || pairGenreM.isSelected() || pairGenreOther.isSelected()) {
                 String valeur = ligne.get(10);
                 boolean pairGenreOK = false;
@@ -337,7 +385,6 @@ public class Page1Controller {
                 if (!pairGenreOK) aAjouter = false;
             }
 
-            // Ajout si tous les filtres sont validés
             if (aAjouter) {
                 lignesFiltre.add(ligne);
             }
@@ -354,6 +401,11 @@ public class Page1Controller {
         }
     }
 
+    /**
+     * Définit les objets partagés pour la page et recharge les données si nécessaires.
+     * @param affectation l’objet d’appariement à partager
+     * @param listAdolescents la liste actuelle des adolescents
+     */
     public void setMyObject(Affectation affectation, Adolescent[] listAdolescents) {
         this.affectation = affectation;
         this.listAdolescents = listAdolescents;
@@ -367,9 +419,13 @@ public class Page1Controller {
         }
     }
 
+    /** Champ lié au champ de texte de l'interface utilisateur pour saisir la recherche d'un adolescent. */
     @FXML
     private TextField rechercheAdo;
 
+    /**
+     * Recherche un adolescent par son prénom ou nom, et met à jour les tables en conséquence.
+     */
     @FXML
     private void rechercheAdolescent() {
         String recherche = rechercheAdo.getText().toLowerCase().trim();

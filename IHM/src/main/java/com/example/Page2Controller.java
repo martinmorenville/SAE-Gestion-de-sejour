@@ -15,25 +15,47 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+/**
+ * Contrôleur de la page 2 de l'application JavaFX.
+ * Cette classe gère l'affichage des adolescents et de leur appariement,
+ * ainsi que l'affichage de différents critères de compatibilité sous forme de sliders.
+ * 
+ * @version 1.0
+ * @since 2025
+ */
 public class Page2Controller {
 
+    /** Labels affichant les informations personnelles de l’adolescent sélectionné. */
     @FXML
     private Label nomPrenom1, gender1, country1, hobbies1, birth_date1, pair_gender1, guest_animal_allergy1, host_has_animal1, guest_food_constraint1, host_food1, history1,
                   nomPrenom2, gender2, country2, hobbies2, birth_date2, pair_gender2, guest_animal_allergy2, host_has_animal2, guest_food_constraint2, host_food2, history2;
 
+    /** Sliders représentant les affinités ou compatibilités entre deux adolescents selon différents critères (âge, allergies, préférences alimentaires, etc). */
     @FXML
     private Slider birthDateSlider, guestAnimalAllergySlider, guestFoodConstraintSlider, hobbiesSlider, genderSlider;
 
+    /** TableView affichant la liste des adolescents disponibles dans la plateforme. */
     @FXML
     private TableView tabAdolescents;
 
+    /** Colonnes de la TableView représentant le prénom, le nom, la date de naissance et le pays des adolescents. */
     @FXML
     private TableColumn<ObservableList<String>, String> colFORENAME, colNAME, colBIRTH_DATE, colCOUNTRY;
     
+    /** Plateforme contenant les données générales du séjour et les adolescents inscrits. */
     public PlateformeSejour plateformeSejour = null;
+
+    /** Objet permettant de gérer les appariements entre adolescents. */
     public Affectation affectation = null;
+
+    /** Tableau contenant les objets Adolescent avec leurs données complètes. */
     public Adolescent[] listAdolescents = null;
 
+    /**
+     * Initialise le contrôleur après le chargement du fichier FXML.
+     * Configure les colonnes de la TableView et ajoute un listener pour détecter
+     * les sélections de lignes afin d’afficher les détails de l’adolescent sélectionné.
+     */
     @FXML
     public void initialize() {
         tabAdolescents.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
@@ -54,6 +76,16 @@ public class Page2Controller {
         );
     }
     
+    /**
+     * Initialise les données nécessaires au fonctionnement de la page,
+     * notamment la liste des adolescents, la plateforme de séjour et l’affectation.
+     * Met à jour la TableView avec les adolescents et sélectionne une ligne spécifique.
+     *
+     * @param ligne La ligne sélectionnée dans la table (informations d’un adolescent).
+     * @param affectation L’objet de gestion des appariements entre adolescents.
+     * @param listAdolescents Le tableau contenant tous les objets Adolescent.
+     * @param plateformeSejour La plateforme contenant les données des séjours.
+     */
     public void setMyObject(ObservableList<String> ligne, Affectation affectation, Adolescent[] listAdolescents, PlateformeSejour plateformeSejour) {
         this.affectation = affectation;
         this.listAdolescents = listAdolescents;
@@ -70,6 +102,13 @@ public class Page2Controller {
         afficherAdolescentAffectation(ligne);
     }
 
+    /**
+     * Affiche les détails d’un adolescent sélectionné et, s’il existe,
+     * les détails de son adolescent apparié.
+     * Met également à jour les sliders pour refléter la compatibilité entre eux.
+     *
+     * @param ligne La ligne de données sélectionnée dans la TableView correspondant à un adolescent.
+     */
     private void afficherAdolescentAffectation(ObservableList<String> ligne) {
         nomPrenom1.setText(ligne.get(1) + " " + ligne.get(0));
         gender1.setText("Gender: " + ligne.get(9));
@@ -146,6 +185,12 @@ public class Page2Controller {
         }
     }
 
+    /**
+     * Gère l’événement de clic sur le bouton "Accueil".
+     * Redirige vers la page d’accueil (Page1) tout en conservant les données actuelles.
+     *
+     * @throws IOException Si une erreur survient lors du chargement de la nouvelle page FXML.
+     */
     @FXML
     private void onAccueilClicked() throws IOException {
         FXMLLoader loader = App.setRoot("page1");
@@ -153,6 +198,12 @@ public class Page2Controller {
         page1Controller.setMyObject(this.affectation, this.listAdolescents);
     }
 
+    /**
+     * Gère l’événement de clic sur le bouton "Préférences".
+     * Redirige vers la page de préférences (Page3) en passant les données nécessaires.
+     *
+     * @throws IOException Si une erreur survient lors du chargement de la nouvelle page FXML.
+     */
     @FXML
     private void onPreferencesClicked() throws IOException {
         FXMLLoader loader = App.setRoot("page3");
