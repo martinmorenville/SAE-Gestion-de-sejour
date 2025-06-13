@@ -2,9 +2,9 @@
 
 ## Membres du groupe
 
-- **Chocraux Corentin**  
-- **Morenvillé Martin**  
-- **Brillant Romain**  
+- **Chocraux Corentin**
+- **Morenvillé Martin**
+- **Brillant Romain**
 
 ## Capture d’écran de l’application finale
 
