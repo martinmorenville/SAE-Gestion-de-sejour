@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #F4F6F8;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.Page1Controller">
+<BorderPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #F4F6F8;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.Page1Controller">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #2C3E50;">
@@ -32,6 +32,7 @@
                 <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
             </padding>
             <children>
+            <Label text="Il faut mettre le fichier csv dans le dossier res" />
             <TextField fx:id="cheminCSV" maxWidth="400.0" promptText="Entrer le nom du fichier CSV..." />
             <Button id="importer" onAction="#ouvertureCSV" text="Importer" />
             <TextField fx:id="rechercheAdo" onKeyReleased="#rechercheAdolescent" prefHeight="25.0" prefWidth="381.0" promptText="Recherche d'ado avec nom prénom" />
