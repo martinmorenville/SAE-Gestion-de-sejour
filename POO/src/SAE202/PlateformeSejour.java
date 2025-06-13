@@ -24,9 +24,9 @@ import java.util.Map;
 public class PlateformeSejour {
     private String[][] adolescents;
 
-    static int nbAdo = 0;
-    static char separator = '/';
-    static String chemin = null;
+    public static int nbAdo = 0;
+    public static char separator = '/';
+    public static String chemin = null;
 
     /**
      * Constructeur de la classe PlateformeSejour.
